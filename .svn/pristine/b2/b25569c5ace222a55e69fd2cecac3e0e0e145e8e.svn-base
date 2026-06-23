@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='PaymentValidationErrorsDefaultviewView' />
+  <property name='preferencesBean' value='PaymentValidationErrors' />
+  <design-time-attribute name='portlet' value='PaymentValidationErrors' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='paymentValidationForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='id' value='clientSideMessageHiddenCmd' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='sharedMessagingScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c){&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10; ' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='javax.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='script1' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getPaymentValidationErrorsErrorScript' />
+          <property name='rendered' value='#{PaymentValidationErrorsDefaultviewView.getPaymentValidationErrors.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{PaymentValidationErrorsDefaultviewView.getPaymentValidationErrors.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='removePaymentErrorErrorScript' />
+          <property name='rendered' value='#{PaymentValidationErrorsDefaultviewView.removePaymentErrorPVE.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{PaymentValidationErrorsDefaultviewView.removePaymentErrorPVE.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='noPaymentValidationErrorsPropertyGroup' />
+      <property name='label' value='Payment Validation Errors' />
+      <property name='rendered' value='#{PaymentValidationErrorsDefaultviewView.showErrorTable!=&apos;true&apos;}' />
+      <facet name='label'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{PaymentValidationErrorsDefaultviewView.getPaymentValidationErrors.refresh}' />
+          <property name='id' value='button1' />
+          <property name='value' value='Refresh' />
+        </control>
+      </facet>
+    </control>
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='blockPanel2' />
+      <property name='rendered' value='#{PaymentValidationErrorsDefaultviewView.showErrorTable==&apos;true&apos;}' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='paymentValidationErrorsPropertyGroup' />
+        <property name='label' value='Payment Validation Errors' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='asyncTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='30' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{PaymentValidationErrorsDefaultviewView.paymentValidationErrorsProvider}' />
+          <property name='var' value='paymentValidationError' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{PaymentValidationErrorsDefaultviewView.paymentValidationErrorsProvider.rowCount} Payment Validation Errors' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='STUD_REF_NO' />
+            <property name='sort' value='#{paymentValidationError.STUD_REF_NO}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Student Reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlCommandLink' renderer-type='javax.faces.Link'>
+              <property name='action' value='#{PaymentValidationErrorsDefaultviewView.fixPaymentValidationError}' />
+              <property name='disabled' value='#{!securityRoles[&quot;STEPSCWRole&quot;]}' />
+              <property name='id' value='navigateToStudentCommandLink' />
+              <property name='onclick' value=' ' />
+              <property name='value' value='#{paymentValidationError.STUD_REF_NO}' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='paymentValidationErrorId' />
+                <property name='value' value='#{paymentValidationError.PAY_ERR_ID}' />
+              </control>
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='stud_ref_no' />
+                <property name='value' value='#{paymentValidationError.STUD_REF_NO}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='ERROR_MSG' />
+            <property name='sort' value='#{paymentValidationError.ERROR_MSG}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Error Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{paymentValidationError.ERROR_MSG}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='ERROR_DATE' />
+            <property name='sort' value='#{paymentValidationError.ERROR_DATE}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{paymentValidationError.ERROR_DATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='ERROR_TIME' />
+            <property name='sort' value='#{paymentValidationError.ERROR_TIME}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Time' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='value' value='#{paymentValidationError.ERROR_TIME}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <property name='label' value='Remove Error' />
+            <property name='sort' value='#{PaymentValidationErrorsDefaultviewView.removeError}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='value' value='Remove Error' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.command.async.Link' renderer-type='com.webmethods.caf.faces.command.async.Link'>
+              <property name='action' value='#{PaymentValidationErrorsDefaultviewView.removeError}' />
+              <property name='id' value='removeErrorLink' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='value' value='Remove Error' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='paymentValidationErrorId' />
+                <property name='value' value='#{paymentValidationError.PAY_ERR_ID}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{paymentValidationError.PAY_ERR_ID}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{paymentValidationError.BATCH_REF}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{paymentValidationError.AWARD_INSTALMENT_ID}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{paymentValidationError.ERROR_TYPE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='value' value='#{paymentValidationError.ERROR_MODULE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{paymentValidationError.OPERATION}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText6' />
+              <property name='value' value='#{paymentValidationError.ERROR_CODE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{paymentValidationError.INST_CODE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <converter converter-id='javax.faces.DateTime'>
+                <property name='pattern' value='#{user.profile[&quot;user.default.date.format&quot;]}' />
+              </converter>
+              <property name='id' value='htmlOutputText8' />
+              <property name='value' value='#{paymentValidationError.PAYMENT_DATE}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{paymentValidationError.LAST_UPDATED_BY}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+              <converter converter-id='javax.faces.DateTime'>
+                <property name='pattern' value='#{user.profile[&quot;user.default.date.format&quot;]}' />
+              </converter>
+              <property name='id' value='htmlOutputText10' />
+              <property name='value' value='#{paymentValidationError.LAST_UPDATED_ON}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

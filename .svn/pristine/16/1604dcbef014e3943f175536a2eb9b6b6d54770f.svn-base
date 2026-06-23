@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/StEPS_Payments/returns/WSD/CheckReceiptsSpreadsheet_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="CheckReceiptsSpreadsheet_WSD" targetNamespace="http://WMSTEPSIS/StEPS_Payments/returns/WSD/CheckReceiptsSpreadsheet_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/StEPS_Payments/returns/WSD/CheckReceiptsSpreadsheet_WSD" targetNamespace="http://WMSTEPSIS/StEPS_Payments/returns/WSD/CheckReceiptsSpreadsheet_WSD">
+          <xsd:complexType name="CheckReceiptsSpreadsheet">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="CheckReceiptsSpreadsheetResponse">
+            <xsd:sequence>
+              <xsd:element name="message" nillable="true" type="xsd:string"/>
+              <xsd:element name="IsSpreadSheet" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="CheckReceiptsSpreadsheet" type="tns:CheckReceiptsSpreadsheet"/>
+			<xsd:element name="CheckReceiptsSpreadsheetResponse" type="tns:CheckReceiptsSpreadsheetResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="CheckReceiptsSpreadsheet_WSD_PortType_CheckReceiptsSpreadsheetResponse">
+    <wsdl:part name="parameters" element="tns:CheckReceiptsSpreadsheetResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="CheckReceiptsSpreadsheet_WSD_PortType_CheckReceiptsSpreadsheet">
+    <wsdl:part name="parameters" element="tns:CheckReceiptsSpreadsheet">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="CheckReceiptsSpreadsheet_WSD_PortType">
+    <wsdl:operation name="CheckReceiptsSpreadsheet">
+      <wsdl:input message="tns:CheckReceiptsSpreadsheet_WSD_PortType_CheckReceiptsSpreadsheet">
+    </wsdl:input>
+      <wsdl:output message="tns:CheckReceiptsSpreadsheet_WSD_PortType_CheckReceiptsSpreadsheetResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="StEPS_Payments_returns_WSD_CheckReceiptsSpreadsheet_WSD_Binder" type="tns:CheckReceiptsSpreadsheet_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="CheckReceiptsSpreadsheet">
+      <soap:operation soapAction="StEPS_Payments_returns_WSD_CheckReceiptsSpreadsheet_WSD_Binder_CheckReceiptsSpreadsheet" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CheckReceiptsSpreadsheet_WSD">
+    <wsdl:port name="StEPS_Payments_returns_WSD_CheckReceiptsSpreadsheet_WSD_Port" binding="tns:StEPS_Payments_returns_WSD_CheckReceiptsSpreadsheet_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/StEPS_Payments.returns.WSD:CheckReceiptsSpreadsheet_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

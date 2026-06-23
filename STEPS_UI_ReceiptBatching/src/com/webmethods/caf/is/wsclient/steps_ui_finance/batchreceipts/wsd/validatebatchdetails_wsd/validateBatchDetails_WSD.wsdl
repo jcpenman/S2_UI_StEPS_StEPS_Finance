@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/validateBatchDetails_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateBatchDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/validateBatchDetails_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/validateBatchDetails_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/validateBatchDetails_WSD">
+          <xsd:complexType name="validateBatchDetails">
+            <xsd:sequence>
+              <xsd:element name="batchDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="batchTotal" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptType" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateBatchDetailsResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:string"/>
+              <xsd:element name="validationMessage" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="validateBatchDetails" type="tns:validateBatchDetails"/>
+			<xsd:element name="validateBatchDetailsResponse" type="tns:validateBatchDetailsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateBatchDetails_WSD_PortType_validateBatchDetails">
+    <wsdl:part name="parameters" element="tns:validateBatchDetails">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateBatchDetails_WSD_PortType_validateBatchDetailsResponse">
+    <wsdl:part name="parameters" element="tns:validateBatchDetailsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateBatchDetails_WSD_PortType">
+    <wsdl:operation name="validateBatchDetails">
+      <wsdl:input message="tns:validateBatchDetails_WSD_PortType_validateBatchDetails">
+    </wsdl:input>
+      <wsdl:output message="tns:validateBatchDetails_WSD_PortType_validateBatchDetailsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_validateBatchDetails_WSD_Binder" type="tns:validateBatchDetails_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validateBatchDetails">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_validateBatchDetails_WSD_Binder_validateBatchDetails" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateBatchDetails_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_validateBatchDetails_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_validateBatchDetails_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:validateBatchDetails_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

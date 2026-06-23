@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='RunReceiptBatchDefaultviewView' />
+  <property name='preferencesBean' value='RunReceiptBatch' />
+  <design-time-attribute name='portlet' value='RunReceiptBatch' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='runReceiptBatchForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='runBatchBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='align' value='right' />
+          <property name='id' value='staticCell' />
+          <property name='width' value='35%' />
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='disabled' value='#{!RunReceiptBatchDefaultviewView.isLocked}' />
+            <property name='id' value='runButton' />
+            <property name='refresh' value='_none' />
+            <property name='toggle' value='runReceiptBatchForm:batchReceiptJobModalDialog' />
+            <property name='value' value='Process the Batch Receipt Spread Sheet       &#13;&#10;' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='align' value='right' />
+          <property name='id' value='staticCell1' />
+          <property name='width' value='8px' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='align' value='left' />
+          <property name='id' value='staticCell3' />
+          <property name='width' value='64%' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='aboutButton' />
+            <property name='style' value='font-size: 12; font-weight: bold;' />
+            <property name='value' value='? ' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.Tooltip' renderer-type='com.webmethods.caf.faces.panel.Tooltip'>
+            <property name='for' value='runReceiptBatchForm:aboutButton' />
+            <property name='id' value='tooltip' />
+            <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+              <property name='id' value='blockPanel' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='style' value='font-size: 12; font-weight: bold;' />
+                <property name='value' value='                     #{RunReceiptBatchDefaultviewView.checkReceiptsSpreadsheet.result.message}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='batchReceiptJobModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='value' value='Run Batch Receipt Job' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{RunReceiptBatchDefaultviewView.triggerBatchJob}' />
+          <property name='id' value='yesButton' />
+          <property name='refresh' value='_none' />
+          <property name='toggle' value='runReceiptBatchForm:batchReceiptJobModalDialog, runReceiptBatchForm:batchReceiptModalDialog' />
+          <property name='value' value='Yes' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='batchReceiptJobModalDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='No' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow1' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell4' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText1' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='Do you want to process the Batch Receipt Spread Sheet? ' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='batchReceiptModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+          <property name='id' value='htmlOutputText4' />
+          <property name='value' value='Running Batch Receipt Process' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='id' value='OKCommandButton' />
+          <property name='refresh' value='runReceiptBatchForm' />
+          <property name='toggle' value='runReceiptBatchForm:batchReceiptModalDialog' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow4' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell7' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText5' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='The spread sheet is being processed. ' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow5' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell8' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow2' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell5' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText3' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='An email will be generated to advise if the Spread Sheet has been processed successfully.' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow6' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell9' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow7' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell10' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='javax.faces.Text'>
+            <property name='id' value='htmlOutputText6' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='Press OK to clear this message' />
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

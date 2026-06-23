@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf13488356679170" configfile="/STEPS_UI_FinanceTransaction/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="PaymentTransactions/*" x="122" y="178" id="pf13553148122790" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf13553148122791" path="PaymentTransactions/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="PaymentTransactions/default.view" x="338" y="178" id="pf13553148122792" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf13553148122791" path="/PaymentTransactions/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="ReceiptTransactions/*" x="122" y="562" id="pf13553148122793" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf13553148122794" path="ReceiptTransactions/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="ReceiptTransactions/default.view" x="338" y="562" id="pf13553148122795" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf13553148122794" path="/ReceiptTransactions/default.view"/>
+  <links id="pf13553148122791" target="pf13553148122792" source="pf13553148122790" outcome="default"/>
+  <links id="pf13553148122794" target="pf13553148122795" source="pf13553148122793" outcome="default"/>
+</pageflow:Pageflow>

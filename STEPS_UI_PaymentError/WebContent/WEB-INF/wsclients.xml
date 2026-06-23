@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient managedBean="CreateErrorTagPVE" operation="createErrorTag"/>
+<wsclient managedBean="CreateErrorTagPPE" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.Shared.WSD:removePaymentError_WSD" name="removePaymentError_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.shared.wsd.removepaymenterror_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/shared/wsd/removepaymenterror_wsd/removePaymentError_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.Shared.WSD:removePaymentError_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.shared.wsd.removepaymenterror_wsd.IremovePaymentError_WSD_PortType">
+<wsclient managedBean="RemovePaymentErrorPVE" operation="removePaymentError"/>
+<wsclient managedBean="RemovePaymentErrorPPE" operation="removePaymentError"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.PaymentValidationErrors.WSD:getPVE_WSD" name="getPVE_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.paymentvalidationerrors.wsd.getpve_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/paymentvalidationerrors/wsd/getpve_wsd/getPVE_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.PaymentValidationErrors.WSD:getPVE_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.paymentvalidationerrors.wsd.getpve_wsd.IgetPVE_WSD_PortType">
+<wsclient managedBean="GetPaymentValidationErrors" operation="getPaymentValidationErrors"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.PaymentProcessErrors.WSD:getPPE_WSD" name="getPPE_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.paymentprocesserrors.wsd.getppe_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/paymentprocesserrors/wsd/getppe_wsd/getPPE_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.PaymentProcessErrors.WSD:getPPE_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.paymentprocesserrors.wsd.getppe_wsd.IgetPPE_WSD_PortType">
+<wsclient managedBean="GetPaymentProcessErrors" operation="getPaymentProcessErrors"/>
+</wsproxy>
+</webservice>
+</wsclients>

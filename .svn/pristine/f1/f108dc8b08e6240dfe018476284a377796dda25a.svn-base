@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.Shared.WSD:paymentsScheduler_WSD" name="paymentsScheduler_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.shared.wsd.paymentsscheduler_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/shared/wsd/paymentsscheduler_wsd/paymentsScheduler_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.Shared.WSD:paymentsScheduler_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.shared.wsd.paymentsscheduler_wsd.IpaymentsScheduler_WSD_PortType">
+<wsclient managedBean="PaymentsScheduler" operation="paymentsScheduler"/>
+</wsproxy>
+</webservice>
+</wsclients>

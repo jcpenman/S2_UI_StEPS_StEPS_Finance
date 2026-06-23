@@ -1,0 +1,8 @@
+com.webmethods.caf
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.paymentprocesserrors.wsd.getppe_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.paymentvalidationerrors.wsd.getpve_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.shared.wsd.removepaymenterror_wsd
+com.webmethods.caf.paymentprocesserrors
+com.webmethods.caf.paymentvalidationerrors
+com.webmethods.caf.shared

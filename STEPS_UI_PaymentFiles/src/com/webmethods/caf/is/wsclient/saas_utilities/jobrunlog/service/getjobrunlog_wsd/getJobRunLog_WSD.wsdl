@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getJobRunLog_WSD" targetNamespace="http://saas204/SAAS_Utilities.jobrunlog.flow" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas204/SAAS_Utilities.jobrunlog.flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/SAAS_Utilities.jobrunlog.flow" xmlns:tns="http://saas204/SAAS_Utilities.jobrunlog.flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="FS_getJobRunLog" type="tns:FS_getJobRunLog"/>
+          <xsd:element name="FS_getJobRunLogResponse" type="tns:FS_getJobRunLogResponse"/>
+          <xsd:complexType name="FS_getJobRunLog">
+            <xsd:sequence>
+              <xsd:element name="jobName" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="FS_getJobRunLogResponse">
+            <xsd:sequence>
+              <xsd:element maxOccurs="unbounded" name="JRL_CURSOR" nillable="true" type="tns:JRL_CURSOR"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="JRL_CURSOR">
+            <xsd:sequence>
+              <xsd:element name="JOB_RUN_LOG_ID" nillable="true" type="xsd:string"/>
+              <xsd:element name="START_TIME" nillable="true" type="xsd:string"/>
+              <xsd:element name="FINISH_TIME" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_MSG" nillable="true" type="xsd:string"/>
+              <xsd:element name="NOTES" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getJobRunLog_WSD_PortType_FS_getJobRunLog">
+    <wsdl:part name="parameters" element="tns:FS_getJobRunLog">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getJobRunLog_WSD_PortType_FS_getJobRunLogResponse">
+    <wsdl:part name="parameters" element="tns:FS_getJobRunLogResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getJobRunLog_WSD_PortType">
+    <wsdl:operation name="FS_getJobRunLog">
+      <wsdl:input message="tns:getJobRunLog_WSD_PortType_FS_getJobRunLog">
+    </wsdl:input>
+      <wsdl:output message="tns:getJobRunLog_WSD_PortType_FS_getJobRunLogResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SAAS_Utilities_jobrunlog_flow_getJobRunLog_WSD_Binder" type="tns:getJobRunLog_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="FS_getJobRunLog">
+      <soap:operation soapAction="SAAS_Utilities_jobrunlog_flow_getJobRunLog_WSD_Binder_FS_getJobRunLog" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SAAS_Utilities.jobrunlog.service.getJobRunLog_WSD">
+    <wsdl:port name="SAAS_Utilities_jobrunlog_flow_getJobRunLog_WSD_Port" binding="tns:SAAS_Utilities_jobrunlog_flow_getJobRunLog_WSD_Binder">
+      <soap:address location="http://saas204:5555/ws/SAAS_Utilities.jobrunlog.service:getJobRunLog_WSD/SAAS_Utilities_jobrunlog_flow_getJobRunLog_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

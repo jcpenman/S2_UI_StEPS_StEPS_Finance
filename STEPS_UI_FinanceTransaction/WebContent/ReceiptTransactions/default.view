@@ -1,0 +1,584 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='ReceiptTransactionsDefaultviewView' />
+  <property name='preferencesBean' value='ReceiptTransactions' />
+  <design-time-attribute name='portlet' value='ReceiptTransactions' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+    <property name='id' value='errorMessages' />
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='defaultForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{PaymentTransactionsDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='defaultForm:clientSideErrorBlockPanel' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='AddressAndSharedMessagingScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;&#13;&#10;validateAndShow=function(postcode,panel){&#13;&#10;&#9;if(postcode!=null){&#13;&#10;&#9;&#9;var pValue = postcode.getValue();&#13;&#10;&#9;&#9;if(pValue == &apos;&apos; || pValue==null) {&#13;&#10;&#9;&#9;&#9;window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;&#9;return false;&#13;&#10;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;if(pValue.trim().length &lt;= 0){&#13;&#10;&#9;&#9;&#9;&#9;window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#13;&#10;&#9;&#9;&#9;&#9;return false;&#13;&#10;&#9;&#9;&#9;} else {&#13;&#10;&#9;&#9;&#9;&#9;panel.setVisible(true);&#13;&#10;&#9;&#9;&#9;}&#9;&#9;&#9;&#13;&#10;&#9;&#9;}&#13;&#10;&#9;} else {&#13;&#10;&#9;&#9;window.sharedMessaging(&quot;Student Detail&quot;,&quot;warning&quot;,&quot;Postcode filed not found&quot;);&#13;&#10;&#9;&#9;return false;&#13;&#10;&#9;}&#9;&#13;&#10;}' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='searchCriteriaValidationScriptBlock' />
+        <property name='rendered' value='#{ReceiptTransactionsDefaultviewView.isValid==false}' />
+        <property name='value' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;).refresh();&#13;&#10;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).show(); ' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{PaymentTransactionsDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{PaymentTransactionsDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{PaymentTransactionsDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{ReceiptTransactionsDefaultviewView.createErrorTag.result}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='invokeReceiptTransactionQueryErrorScript' />
+          <property name='rendered' value='#{ReceiptTransactionsDefaultviewView.invokeReceiptTransactionQuery.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{ReceiptTransactionsDefaultviewView.invokeReceiptTransactionQuery.result.error_text}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='dropDownInfoErrorScript' />
+          <property name='rendered' value='#{ReceiptTransactionsDefaultviewView.getDropDownInfoRT.result.error_boolean==&apos;true&apos;}' />
+          <property name='value' value='#{ReceiptTransactionsDefaultviewView.getDropDownInfoRT.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='propertyGroup' />
+      <property name='label' value='Receipt Transactions' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='searchCtiteriaSubGroup' />
+        <property name='label' value='Search Criteria' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell' />
+            <property name='width' value='49%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <property name='id' value='propertySubGroup1' />
+              <property name='label' value='Receipt' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine' />
+                <property name='label' value='Receipt Id' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='Must be a numeric value of 10 characters or less' />
+                    <property name='pattern' value='^([1-9]{1}[0-9]{0,9}?)$' />
+                  </validator>
+                  <property name='id' value='htmlInputText' />
+                  <property name='maxlength' value='10' />
+                  <property name='size' value='10' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.receiptId}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine1' />
+                <property name='label' value='Amount' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='Can only accept up to 7 numerical characters or 9 with a maximum of 2 decimal places' />
+                    <property name='pattern' value='^([0]|[1-9][0-9\*]{0,6}|[1-9][0-9]{0,6}\.[0-9]{0,2}|[0-9]\.[0-9]{0,2})$' />
+                  </validator>
+                  <property name='id' value='htmlInputText1' />
+                  <property name='maxlength' value='10' />
+                  <property name='size' value='11' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.amount}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine2' />
+                <property name='label' value='Method' />
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='selectMethodMenu' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.method}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectBlankMethod' />
+                    <property name='itemLabel' value='Please Select' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectItems' />
+                    <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptMethodsProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine3' />
+                <property name='label' value='Date Received' />
+                <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                  <property name='id' value='dateInput' />
+                  <property name='pattern' value='dd/MM/yyyy' />
+                  <property name='showTime' value='false' />
+                  <property name='showTimezone' value='false' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.dateReceived}' />
+                  <property name='width' value='input6' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine4' />
+                <property name='label' value='Receipt Type' />
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='htmlSelectOneMenu' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.type}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectReceiptType' />
+                    <property name='itemLabel' value='Please Select' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectReceiptTypes' />
+                    <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptTypesProvider}' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine5' />
+                <property name='label' value='Status' />
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='selectStatusesMenu' />
+                  <property name='onblur' value=' ' />
+                  <property name='onchange' value=' ' />
+                  <property name='onclick' value=' ' />
+                  <property name='ondblclick' value=' ' />
+                  <property name='onfocus' value=' ' />
+                  <property name='onkeydown' value=' ' />
+                  <property name='onkeypress' value=' ' />
+                  <property name='onkeyup' value=' ' />
+                  <property name='onmousedown' value=' ' />
+                  <property name='onmousemove' value=' ' />
+                  <property name='onmouseout' value=' ' />
+                  <property name='onmouseover' value=' ' />
+                  <property name='onmouseup' value=' ' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receipt.status}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectItem' />
+                    <property name='itemLabel' value='Please Select' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectReceiptStatuses' />
+                    <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptStatusesProvider}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='staticCell1' />
+            <property name='width' value='49%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <property name='id' value='propertySubGroup2' />
+              <property name='label' value='Receipt Payer' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine6' />
+                <property name='label' value='Payer Reference' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='Must be a numeric value of 10 characters or less' />
+                    <property name='pattern' value='^[1-9]{0,1}[0-9]{0,9}$' />
+                  </validator>
+                  <property name='id' value='PayerIdText' />
+                  <property name='maxlength' value='10' />
+                  <property name='size' value='10' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receiptPayee.payeeId}' />
+                  <property name='width' value='input20' />
+                </control>
+                <control component-type='com.webmethods.caf.faces.panel.Tooltip' renderer-type='com.webmethods.caf.faces.panel.Tooltip'>
+                  <property name='for' value='PayerIdText' />
+                  <property name='id' value='tooltip' />
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='value' value='Enter a Student reference Number, a Nominee Id or an Institution Id' />
+                  </control>
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine7' />
+                <property name='label' value='Payer Name' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='Can only accept alpha-numeric characters no greater than 100 characters in length' />
+                    <property name='pattern' value='^([\w\s\-&apos;/+*,.&amp;_\(\)]{0,100})$' />
+                  </validator>
+                  <property name='id' value='htmlInputText3' />
+                  <property name='maxlength' value='100' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receiptPayee.payeeName}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine8' />
+                <property name='label' value='Payer Type' />
+                <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                  <property name='disabledClass' value='disabled' />
+                  <property name='enabledClass' value='enabled' />
+                  <property name='id' value='selectPayeeTypesMenu' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receiptPayee.payeeType}' />
+                  <property name='width' value='input20' />
+                  <control component-type='javax.faces.SelectItem' renderer-type=''>
+                    <property name='id' value='selectBlankItem' />
+                    <property name='itemLabel' value='Please Select' />
+                  </control>
+                  <control component-type='javax.faces.SelectItems' renderer-type=''>
+                    <property name='id' value='selectPayeeType' />
+                    <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptsPayeeTypesProvider}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <property name='id' value='propertySubGroup3' />
+              <property name='label' value='Receipt Batch' />
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine9' />
+                <property name='label' value='Batch Reference' />
+                <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+                  <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+                    <property name='customErrorMsg' value='Can only accept alpha-numeric characters no greater than 13 characters in length' />
+                    <property name='pattern' value='^([\w\s]{0,13})$' />
+                  </validator>
+                  <property name='id' value='htmlInputText4' />
+                  <property name='maxlength' value='13' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receiptBatch.batchReference}' />
+                  <property name='width' value='input20' />
+                </control>
+              </control>
+              <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+                <property name='id' value='propertyLine10' />
+                <property name='label' value='Batch Date' />
+                <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+                  <property name='id' value='dateInput1' />
+                  <property name='pattern' value='dd/MM/yyyy' />
+                  <property name='showTime' value='false' />
+                  <property name='showTimezone' value='false' />
+                  <property name='value' value='#{ReceiptTransactionsDefaultviewView.receiptSearchCriteria.receiptBatch.batchDate}' />
+                  <property name='width' value='input6' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptTransactionsDefaultviewView.search}' signature='java.lang.String action()' />
+              <property name='id' value='searchButton' />
+              <property name='value' value='Search' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptTransactionsDefaultviewView.clear}' signature='java.lang.String action()' />
+              <property name='id' value='clearButton' />
+              <property name='refresh' value='defaultForm:searchCtiteriaSubGroup' />
+              <property name='value' value='Clear' />
+            </control>
+          </facet>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='true' />
+        <property name='id' value='searchResultsPropertyGroup' />
+        <property name='label' value='Output Results' />
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel1' />
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.export.ExportTableButton' renderer-type=''>
+              <property name='for' value='defaultForm:ReceiptTransactionsTable' />
+              <property name='id' value='exportTableButton' />
+            </control>
+          </facet>
+        </control>
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='controlGetterMethod' value='getReceiptTransactionsTable' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='ReceiptTransactionsTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ReceiptTransactionsDefaultviewView.resultsProvider}' />
+          <property name='var' value='result' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{ReceiptTransactionsDefaultviewView.invokeReceiptTransactionQuery.result.transactionCount} Receipt Transactions' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Receipt Id' />
+            <property name='sort' value='#{result.receiptId}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='Receipt Id' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{result.receiptId}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payee Reference' />
+            <property name='sort' value='#{result.payeeReference}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Payer Reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.payeeReference}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payee Name' />
+            <property name='sort' value='#{result.payeeName}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Payer Name' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.payeeName}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payee Type' />
+            <property name='sort' value='#{result.payeeType}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='value' value='Payer Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='value' value='#{result.payeeType}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Amount' />
+            <property name='sort' value='#{result.amount}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='Amount' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{result.amount}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Method' />
+            <property name='sort' value='#{result.method}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Method' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.method}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Received Date' />
+            <property name='sort' value='#{result.receivedDate}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='value' value='Received Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{result.receivedDate}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Batch Date' />
+            <property name='sort' value='#{result.batchDate}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='value' value='Batch Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{result.batchDate}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Receipt Type' />
+            <property name='sort' value='#{result.receiptType}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Receipt Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.receiptType}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Status' />
+            <property name='sort' value='#{result.status}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Status' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.status}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Receipt Batch Reference' />
+            <property name='sort' value='#{result.receiptBatchReference}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Batch Reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{result.receiptBatchReference}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Last Updated By' />
+            <property name='sort' value='#{result.lastUpdatedBy}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='Last Updated By' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='#{result.lastUpdatedBy}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Last Updated On' />
+            <property name='sort' value='#{result.lastUpdatedOn}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='Last Updated On' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{result.lastUpdatedOn}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='validationModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='validationModalDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='asyncTable1' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ReceiptTransactionsDefaultviewView.validationMessagesProvider2}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{ReceiptTransactionsDefaultviewView.validationMessagesProvider2.rowCount}  Validation Messages' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='label' value='Validation Message' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Validation Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getStudAwardType_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getStudAwardType_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getStudAwardType_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getStudAwardType_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getStudAwardType_WSD">
+          
+          <xsd:complexType name="getStudAwardType">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no_in" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getStudAwardTypeResponse">
+            <xsd:sequence>
+              <xsd:element name="AwardType" nillable="true" type="tns:ArrayOfAwardType"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="AwardType">
+            <xsd:sequence>
+              <xsd:element name="label" nillable="true" type="xsd:string"/>
+              <xsd:element name="key" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfAwardType">
+<xsd:sequence>
+			<xsd:element name="ArrayOfAwardTypeItem" type="tns:AwardType" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getStudAwardType" type="tns:getStudAwardType"/>
+			<xsd:element name="getStudAwardTypeResponse" type="tns:getStudAwardTypeResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getStudAwardType_WSD_PortType_getStudAwardType">
+    <wsdl:part name="parameters" element="tns:getStudAwardType">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getStudAwardType_WSD_PortType_getStudAwardTypeResponse">
+    <wsdl:part name="parameters" element="tns:getStudAwardTypeResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getStudAwardType_WSD_PortType">
+    <wsdl:operation name="getStudAwardType">
+      <wsdl:input message="tns:getStudAwardType_WSD_PortType_getStudAwardType">
+    </wsdl:input>
+      <wsdl:output message="tns:getStudAwardType_WSD_PortType_getStudAwardTypeResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_getStudAwardType_WSD_Binder" type="tns:getStudAwardType_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getStudAwardType">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_getStudAwardType_WSD_Binder_getStudAwardType" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getStudAwardType_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_getStudAwardType_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_getStudAwardType_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getStudAwardType_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

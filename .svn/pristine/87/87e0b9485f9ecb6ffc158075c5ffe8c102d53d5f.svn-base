@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsclients>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="StEPS_Payments.returns.WSD:TriggerMainProcessReturns_WSD" name="TriggerMainProcessReturns_WSD" package="com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.triggermainprocessreturns_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_payments/returns/wsd/triggermainprocessreturns_wsd/TriggerMainProcessReturns_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/StEPS_Payments.returns.WSD:TriggerMainProcessReturns_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.triggermainprocessreturns_wsd.ITriggerMainProcessReturns_WSD_PortType">
+<wsclient managedBean="TriggerMainProcessReturns" operation="TriggerMainProcessReturns"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:getStudAwardType_WSD" name="getStudAwardType_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getstudawardtype_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/getstudawardtype_wsd/getStudAwardType_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getStudAwardType_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getstudawardtype_wsd.IgetStudAwardType_WSD_PortType">
+<wsclient managedBean="GetStudAwardType" operation="getStudAwardType"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:searchPayments_WSD" name="searchPayments_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.searchpayments_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/searchpayments_wsd/searchPayments_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:searchPayments_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.searchpayments_wsd.IsearchPayments_WSD_PortType">
+<wsclient managedBean="GetPayments" operation="getPayments"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="StEPS_Payments.returns.WSD:CheckReceiptsSpreadsheet_WSD" name="CheckReceiptsSpreadsheet_WSD" package="com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.checkreceiptsspreadsheet_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_payments/returns/wsd/checkreceiptsspreadsheet_wsd/CheckReceiptsSpreadsheet_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/StEPS_Payments.returns.WSD:CheckReceiptsSpreadsheet_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.checkreceiptsspreadsheet_wsd.ICheckReceiptsSpreadsheet_WSD_PortType">
+<wsclient managedBean="CheckReceiptsSpreadsheet" operation="CheckReceiptsSpreadsheet"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:getStudName_WSD" name="getStudName_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getstudname_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/getstudname_wsd/getStudName_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getStudName_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getstudname_wsd.IgetStudName_WSD_PortType">
+<wsclient managedBean="GetStudName" operation="getStudName"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:insertBatchPayments_WSD" name="insertBatchPayments_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.insertbatchpayments_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/insertbatchpayments_wsd/insertBatchPayments_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:insertBatchPayments_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.insertbatchpayments_wsd.IinsertBatchPayments_WSD_PortType">
+<wsclient managedBean="InsertBatchPayments" operation="insertBatchPayments"/>
+</wsproxy>
+</webservice>
+<webservice authenticationMethod="-1" name="validateAddReceipt_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validateaddreceipt_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/validateaddreceipt_wsd/validateAddReceipt_WSD.wsdl" wsdlURL="http://192.168.186.204:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:validateAddReceipt_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validateaddreceipt_wsd.IvalidateAddReceipt_WSD_PortType">
+<wsclient managedBean="ValidateAddReceipt" operation="validateAddReceipt"/>
+</wsproxy>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_finance\batchreceipts\wsd\validateaddreceipt_wsd\IvalidateAddReceipt_WSD_PortType.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_finance\batchreceipts\wsd\validateaddreceipt_wsd\validateAddReceipt_WSDHelper.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_finance\batchreceipts\wsd\validateaddreceipt_wsd\validateAddReceipt.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_finance\batchreceipts\wsd\validateaddreceipt_wsd\validateAddReceiptResponse.java</generatedfile>
+<generatedfile>com\webmethods\caf\is\wsclient\steps_ui_finance\batchreceipts\wsd\validateaddreceipt_wsd\validateAddReceipt_WSD.map</generatedfile>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:getPostLockedFlag_WSC" name="getPostLockedFlag_WSC" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getpostlockedflag_wsc" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/getpostlockedflag_wsc/getPostLockedFlag_WSC.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getPostLockedFlag_WSC?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getpostlockedflag_wsc.IgetPostLockedFlag_WSC_PortType">
+<wsclient managedBean="CheckLockFile" operation="checkLockFile"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:getBatchReference_WSD" name="getBatchReference_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getbatchreference_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/getbatchreference_wsd/getBatchReference_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getBatchReference_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getbatchreference_wsd.IgetBatchReference_WSD_PortType">
+<wsclient managedBean="GetBatchReference" operation="getBatchReference"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:getNextBatchRef_WSD" name="getNextBatchRef_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getnextbatchref_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/getnextbatchref_wsd/getNextBatchRef_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getNextBatchRef_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getnextbatchref_wsd.IgetNextBatchRef_WSD_PortType">
+<wsclient managedBean="GetNextBatchRef_WSC" operation="getNextBatchRef"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:validateBatchDetails_WSD" name="validateBatchDetails_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validatebatchdetails_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/validatebatchdetails_wsd/validateBatchDetails_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:validateBatchDetails_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validatebatchdetails_wsd.IvalidateBatchDetails_WSD_PortType">
+<wsclient managedBean="ValidateBatchDetails" operation="validateBatchDetails"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:createADIJournal_WSD" name="createADIJournal_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.createadijournal_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/createadijournal_wsd/createADIJournal_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:createADIJournal_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.createadijournal_wsd.IcreateADIJournal_WSD_PortType">
+<wsclient managedBean="CreateADIJournal" operation="createADIJournal"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD" name="createErrorTag_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_common/wsd/sharedmessaging/createerrortag_wsd/createErrorTag_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Common.WSD.SharedMessaging:createErrorTag_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd.IcreateErrorTag_WSD_PortType">
+<wsclient managedBean="CreateErrorTag" operation="createErrorTag"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:BatchReceiptMenu_WSD" name="BatchReceiptMenu_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.batchreceiptmenu_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/batchreceiptmenu_wsd/BatchReceiptMenu_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:BatchReceiptMenu_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.batchreceiptmenu_wsd.IBatchReceiptMenu_WSD_PortType">
+<wsclient managedBean="BatchReceiptMenu" operation="BatchReceiptMenu"/>
+</wsproxy>
+</webservice>
+<webservice isConnectionURL="http://192.168.186.57:5555" isService="STEPS_UI_Finance.BatchReceipts.WSD:checkStudentsPayments_WSD" name="checkStudentsPayments_WSD" package="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.checkstudentspayments_wsd" password="{DES}vrFIelCdkow=" requiresAuth="true" soapLibrary="glue" useNamespaceForPackage="false" username="Administrator" wsdlFile="src/com/webmethods/caf/is/wsclient/steps_ui_finance/batchreceipts/wsd/checkstudentspayments_wsd/checkStudentsPayments_WSD.wsdl" wsdlURL="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:checkStudentsPayments_WSD?WSDL">
+<wsproxy className="com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.checkstudentspayments_wsd.IcheckStudentsPayments_WSD_PortType">
+<wsclient managedBean="CheckStudentsPayments" operation="checkStudentsPayments"/>
+</wsproxy>
+</webservice>
+</wsclients>

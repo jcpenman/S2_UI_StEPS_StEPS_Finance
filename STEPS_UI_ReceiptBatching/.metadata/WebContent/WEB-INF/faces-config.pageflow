@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf13603244280350" configfile="/STEPS_UI_ReceiptBatching/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="ReceiptBatching/*" x="122" y="178" id="pf13609387597670" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf13609387597681" path="ReceiptBatching/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="ReceiptBatching/default.view" x="338" y="178" id="pf13609387597682" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf13609387597681" path="/ReceiptBatching/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="RunReceiptBatch/*" x="122" y="562" id="pf14066193474770" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf14066193474771" path="RunReceiptBatch/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="RunReceiptBatch/default.view" x="338" y="562" id="pf14066193474772" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf14066193474771" path="/RunReceiptBatch/default.view"/>
+  <links id="pf13609387597681" target="pf13609387597682" source="pf13609387597670" outcome="default"/>
+  <links id="pf14066193474771" target="pf14066193474772" source="pf14066193474770" outcome="default"/>
+</pageflow:Pageflow>

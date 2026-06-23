@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wm-portlet-app version="1.0">
+	<wm-portlet>
+		<portlet-name>PaymentProcessErrors</portlet-name>
+	</wm-portlet>
+	<wm-portlet>
+		<portlet-name>PaymentValidationErrors</portlet-name>
+		<portlet-preferences>
+			<preference>
+				<name>processedError</name>
+				<display-name>Processed Error</display-name>
+				<description></description>
+				<scope>user</scope>
+				<property-editor type="text"></property-editor>
+				<hidden>false</hidden>
+				<required>false</required>
+				<type>String</type>
+			</preference></portlet-preferences></wm-portlet></wm-portlet-app>
+

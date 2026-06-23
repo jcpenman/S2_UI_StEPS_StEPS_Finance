@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="postPaymentFile_WSD" targetNamespace="http://s5957v/STEPS_UI_Finance.PmtFiles.WSD:postPaymentFile_WSD" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5957v/STEPS_UI_Finance.PmtFiles.WSD:postPaymentFile_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://s5957v/STEPS_UI_Finance.PmtFiles.WSD:postPaymentFile_WSD" xmlns:tns="http://s5957v/STEPS_UI_Finance.PmtFiles.WSD:postPaymentFile_WSD" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="postPaymentFile" type="tns:postPaymentFile"/>
+          <xsd:element name="postPaymentFileResponse" type="tns:postPaymentFileResponse"/>
+          <xsd:complexType name="postPaymentFile">
+            <xsd:sequence>
+              <xsd:element name="PaymentFileId" nillable="true" type="xsd:string"/>
+              <xsd:element name="User" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="postPaymentFileResponse">
+            <xsd:sequence>
+              <xsd:element name="ErrorBoolean" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="postPaymentFile_WSD_PortType_postPaymentFileResponse">
+    <wsdl:part name="parameters" element="tns:postPaymentFileResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="postPaymentFile_WSD_PortType_postPaymentFile">
+    <wsdl:part name="parameters" element="tns:postPaymentFile">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="postPaymentFile_WSD_PortType">
+    <wsdl:operation name="postPaymentFile">
+      <wsdl:input message="tns:postPaymentFile_WSD_PortType_postPaymentFile">
+    </wsdl:input>
+      <wsdl:output message="tns:postPaymentFile_WSD_PortType_postPaymentFileResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_PmtFiles_WSD_postPaymentFile_WSD_Binder" type="tns:postPaymentFile_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="postPaymentFile">
+      <soap:operation soapAction="STEPS_UI_Finance_PmtFiles_WSD_postPaymentFile_WSD_Binder_postPaymentFile" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Finance.PmtFiles.WSD.postPaymentFile_WSD">
+    <wsdl:port name="STEPS_UI_Finance_PmtFiles_WSD_postPaymentFile_WSD_Port" binding="tns:STEPS_UI_Finance_PmtFiles_WSD_postPaymentFile_WSD_Binder">
+      <soap:address location="http://s5957v:5555/ws/STEPS_UI_Finance.PmtFiles.WSD:postPaymentFile_WSD/STEPS_UI_Finance_PmtFiles_WSD_postPaymentFile_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

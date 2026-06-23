@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="sendFeePaymentReportAsync_WSD" targetNamespace="http://saas204/StEPSReports.FeePaymentReports.flow" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://saas204/StEPSReports.FeePaymentReports.flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://saas204/StEPSReports.FeePaymentReports.flow" xmlns:tns="http://saas204/StEPSReports.FeePaymentReports.flow" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="sendFeePaymentReportAsync" type="tns:sendFeePaymentReportAsync"/>
+          <xsd:complexType name="sendFeePaymentReportAsync">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="sendFeePaymentReportAsync_WSD_PortType_sendFeePaymentReportAsync">
+    <wsdl:part name="parameters" element="tns:sendFeePaymentReportAsync">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="sendFeePaymentReportAsync_WSD_PortType">
+    <wsdl:operation name="sendFeePaymentReportAsync">
+      <wsdl:input message="tns:sendFeePaymentReportAsync_WSD_PortType_sendFeePaymentReportAsync">
+    </wsdl:input>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="StEPSReports_FeePaymentReports_flow_sendFeePaymentReportAsync_WSD_Binder" type="tns:sendFeePaymentReportAsync_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="sendFeePaymentReportAsync">
+      <soap:operation soapAction="StEPSReports_FeePaymentReports_flow_sendFeePaymentReportAsync_WSD_Binder_sendFeePaymentReportAsync" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="StEPSReports.FeePaymentReports.service.sendFeePaymentReportAsync_WSD">
+    <wsdl:port name="StEPSReports_FeePaymentReports_flow_sendFeePaymentReportAsync_WSD_Port" binding="tns:StEPSReports_FeePaymentReports_flow_sendFeePaymentReportAsync_WSD_Binder">
+      <soap:address location="http://saas204:5555/ws/StEPSReports.FeePaymentReports.service:sendFeePaymentReportAsync_WSD/StEPSReports_FeePaymentReports_flow_sendFeePaymentReportAsync_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

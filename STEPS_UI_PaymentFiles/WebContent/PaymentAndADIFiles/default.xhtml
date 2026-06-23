@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="PaymentAndADIFilesDefaultviewView"
+		preferencesBean="PaymentAndADIFiles">
+		<caf_f:design-time-attribute name="portlet" value="PaymentAndADIFiles"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:formattedMessages></caf_h:formattedMessages>
+		<caf_h:form defaultFocus="_first" id="paymentFileForm">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="true"></caf_f:design-time-attribute>
+				<caf_h:scriptBlock id="commonFunctionalityScript"
+					value="sharedMessaging=function(a,b,c){&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(a);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(b);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(c);&#10;		CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;}&#10;"></caf_h:scriptBlock>
+				<caf_h:asyncCommandHidden
+					refresh="paymentFileForm:clientSideErrorBlockPanel"
+					action="#{PaymentAndADIFilesDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{PaymentAndADIFilesDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{PaymentAndADIFilesDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{PaymentAndADIFilesDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="createErrorTagScript" value=" "></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorScriptBlockPanel">
+					<caf_h:scriptBlock
+						rendered='#{PaymentAndADIFilesDefaultviewView.getUnprocessedPaymentFiles.result.error_boolean == "true"}'
+						id="getUnprocessedPaymentFilesErrorScript"
+						value="#{PaymentAndADIFilesDefaultviewView.getUnprocessedPaymentFiles.result.error_text}"></caf_h:scriptBlock>
+					<caf_h:scriptBlock
+						rendered='#{PaymentAndADIFilesDefaultviewView.removePaymentFile.result.error_boolean == "true"}'
+						id="removePaymentFileErrorScript"
+						value="#{PaymentAndADIFilesDefaultviewView.removePaymentFile.result.error_text}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:panelPropertyGroup id="propertyGroup" label="Payment Files">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="label"></f:facet>
+				<caf_h:panelPropertySubGroup id="showPostPaymentControlModal"
+					label="Quarterly Payments">
+					<f:facet name="label"></f:facet>
+					<caf_h:panelBlockEdge id="blockEdgePanel2">
+						<f:facet name="leftEdge">
+							<caf_h:outputLabel for="paymentFileForm:htmlCommandButton"
+								id="htmlOutputLabel"
+								value="Send all the latest Quarterly Payments Reports to their relevant HEI's"
+								separator=":"></caf_h:outputLabel>
+							<caf_h:commandButton
+								action="#{PaymentAndADIFilesDefaultviewView.sendPaymentFile}"
+								id="htmlCommandButton" value="Send"
+								onclick="setTimeout(myFunction, 1000);&#10;&#10;&#10;function myFunction() {&#10;	var jobStatus = CAF.model(&quot;#{activePageBean.clientIds[&quot;jobStatusHidden&quot;]}&quot;);&#10;	if (&quot;STARTED&quot; == jobStatus.getValue())&#10;		 alert('Send Fee Payment Reports is currently running');&#10;	else&#10;		alert('Send Fee Payment Reports started');&#10;}&#10;"
+								disabled='#{not securityRoles["STEPSFinRole"]}'></caf_h:commandButton>
+							<h:inputHidden id="jobStatusHidden"
+								value="#{PaymentAndADIFilesDefaultviewView.fs_jobstatus.result.jobStatus}"></h:inputHidden>
+							<caf_h:dataTable rows="10" var="JRL_CURSOR" width="100%"
+								headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								selectedRowClass="portlet-section-selected" id="asyncTable2"
+								value="#{PaymentAndADIFilesDefaultviewView.jrl_cursorprovider}">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header"></f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext">
+										<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+											<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnHidden id="htmlTableColumn"
+									sort="#{JRL_CURSOR.JOB_RUN_LOG_ID}" label="JOB_RUN_LOG_ID">
+									<f:facet name="header">
+										<caf_h:outputText value="JOB_RUN_LOG_ID" raw="true"
+											id="htmlOutputText1"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{JRL_CURSOR.JOB_RUN_LOG_ID}"
+										raw="true" id="htmlOutputText2"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard id="htmlTableColumn1"
+									sort="#{JRL_CURSOR.START_TIME}" label="START_TIME">
+									<f:facet name="header">
+										<caf_h:outputText value="START_TIME" raw="true"
+											id="htmlOutputText3"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{JRL_CURSOR.START_TIME}" raw="true"
+										id="htmlOutputText4"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn2"
+									sort="#{JRL_CURSOR.FINISH_TIME}" label="FINISH_TIME">
+									<f:facet name="header">
+										<caf_h:outputText value="FINISH_TIME" raw="true"
+											id="htmlOutputText5"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{JRL_CURSOR.FINISH_TIME}" raw="true"
+										id="htmlOutputText6"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn3"
+									sort="#{JRL_CURSOR.ERROR_MSG}" label="ERROR_MSG">
+									<f:facet name="header">
+										<caf_h:outputText value="ERROR_MSG" raw="true"
+											id="htmlOutputText7"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{JRL_CURSOR.ERROR_MSG}" raw="true"
+										id="htmlOutputText8"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnStandard id="htmlTableColumn4"
+									sort="#{JRL_CURSOR.NOTES}" label="NOTES">
+									<f:facet name="header">
+										<caf_h:outputText value="NOTES" raw="true"
+											id="htmlOutputText9"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText value="#{JRL_CURSOR.NOTES}" raw="true"
+										id="htmlOutputText10"></caf_h:outputText>
+								</caf_h:columnStandard>
+							</caf_h:dataTable>
+						</f:facet>
+						<f:facet name="rightEdge"></f:facet>
+					</caf_h:panelBlockEdge>
+
+
+
+					
+				</caf_h:panelPropertySubGroup>
+
+				<caf_h:panelPropertySubGroup id="propertySubGroup1" label="ADI">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelBlockEdge id="blockEdgePanel">
+						<f:facet name="leftEdge">
+							<caf_h:dataAsyncTable
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								id="asyncTable"
+								value="#{PaymentAndADIFilesDefaultviewView.adiprovider}"
+								var="ADI" rows="10" headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								selectedRowClass="portlet-section-selected" width="100%">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header">
+									<caf_h:outputText id="htmlOutputText5"
+										value="#{PaymentAndADIFilesDefaultviewView.adiprovider.rowCount} ADI Files"></caf_h:outputText>
+								</f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext">
+										<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+											<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnHidden id="hiddenColumn">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText"
+										value="#{ADI.PAYMENT_FILE_ID}" escape="false"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="FILENAME" sort="#{ADI.FILENAME}"
+									id="htmlTableColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="htmlOutputText3" value="FILENAME"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="htmlOutputText2" value="#{ADI.FILENAME}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnHidden id="hiddenColumn1">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText1" value="#{ADI.TYPE}"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="DATE_CREATED"
+									sort="#{ADI.DATE_CREATED}" id="htmlTableColumn1">
+									<f:facet name="header">
+										<caf_h:outputText id="htmlOutputText4" value="DATE_CREATED"
+											escape="false"></caf_h:outputText>
+									</f:facet>
+									<caf_h:inputDate pattern="dd/MM/yyyy" readonly="true"
+										id="dateInput" value="#{ADI.DATE_CREATED}"
+										showTimezone="false" width="input6">
+										<f:convertDateTime
+											pattern='#{user.profile["user.default.date.format"]}'></f:convertDateTime>
+									</caf_h:inputDate>
+								</caf_h:columnStandard>
+								<caf_h:column align="left" id="column1" rendered="false">
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:asyncCommandButton
+										action="#{PaymentAndADIFilesDefaultviewView.deletePaymentFile}"
+										disabled='#{not securityRoles["STEPSFinRole"]}' id="button"
+										value="Remove">
+										<f:param name="paymentFileId" value="#{ADI.PAYMENT_FILE_ID}"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:column>
+								<caf_h:column id="postFileColumn">
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:asyncCommandButton value="Post File" id="postFileButton"
+										disabled='#{not securityRoles["STEPSFinRole"]}'
+										action="#{PaymentAndADIFilesDefaultviewView.sendADIPaymentFile}" refresh="paymentFileForm">
+										<f:param id="parameter" name="paymentFileId"
+											value="#{ADI.PAYMENT_FILE_ID}"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:column>
+							</caf_h:dataAsyncTable>
+						</f:facet>
+						<f:facet name="rightEdge"></f:facet>
+					</caf_h:panelBlockEdge>
+				</caf_h:panelPropertySubGroup>
+				<caf_h:panelPropertySubGroup id="propertySubGroup" label="BACS">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="label"></f:facet>
+					<caf_h:panelBlockEdge id="blockEdgePanel1">
+						<f:facet name="leftEdge">
+							<caf_h:dataAsyncTable
+								rowClasses="portlet-section-body,portlet-section-alternate"
+								id="asyncTable1"
+								value="#{PaymentAndADIFilesDefaultviewView.bacsprovider}"
+								var="BACS" rows="10" headerClass="portlet-section-subheader"
+								footerClass="portlet-section-footer"
+								selectedRowClass="portlet-section-selected" width="100%">
+								<f:facet name="caption"></f:facet>
+								<f:facet name="header">
+									<caf_h:outputText id="htmlOutputText5"
+										value="#{PaymentAndADIFilesDefaultviewView.bacsprovider.rowCount} BACS Files"></caf_h:outputText>
+								</f:facet>
+								<f:facet name="footer">
+									<caf_h:dataPrevNext id="prevNext">
+										<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+											<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+										</caf_h:panelBlock>
+									</caf_h:dataPrevNext>
+								</f:facet>
+								<f:facet name="empty"></f:facet>
+								<caf_h:columnHidden id="hiddenColumn">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText"
+										value="#{BACS.PAYMENT_FILE_ID}"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="FILENAME" sort="#{BACS.FILENAME}"
+									id="htmlTableColumn">
+									<f:facet name="header">
+										<caf_h:outputText id="htmlOutputText3" value="FILENAME"></caf_h:outputText>
+									</f:facet>
+									<caf_h:outputText id="htmlOutputText2" value="#{BACS.FILENAME}"></caf_h:outputText>
+								</caf_h:columnStandard>
+								<caf_h:columnHidden id="hiddenColumn1">
+									<f:facet name="header"></f:facet>
+									<caf_h:outputText id="htmlOutputText1" value="#{BACS.TYPE}"></caf_h:outputText>
+								</caf_h:columnHidden>
+								<caf_h:columnStandard label="DATE_CREATED"
+									sort="#{BACS.DATE_CREATED}" id="htmlTableColumn1">
+									<f:facet name="header">
+										<caf_h:outputText id="htmlOutputText4" value="DATE_CREATED"></caf_h:outputText>
+									</f:facet>
+									<caf_h:inputDate pattern="dd/MM/yyyy" readonly="true"
+										id="dateInput" value="#{BACS.DATE_CREATED}"
+										showTimezone="false" width="input6">
+										<f:convertDateTime
+											pattern='#{user.profile["user.default.date.format"]}'></f:convertDateTime>
+									</caf_h:inputDate>
+								</caf_h:columnStandard>
+								<caf_h:column align="left" id="column" rendered="false">
+									<f:facet name="header"></f:facet>
+									<f:facet name="footer"></f:facet>
+									<caf_h:asyncCommandButton
+										action="#{PaymentAndADIFilesDefaultviewView.deletePaymentFile}"
+										disabled='#{not securityRoles["STEPSFinRole"]}' id="button"
+										value="Remove">
+										<f:param name="paymentFileId" value="#{BACS.PAYMENT_FILE_ID}"></f:param>
+									</caf_h:asyncCommandButton>
+								</caf_h:column>
+							</caf_h:dataAsyncTable>
+						</f:facet>
+						<f:facet name="rightEdge"></f:facet>
+					</caf_h:panelBlockEdge>
+				</caf_h:panelPropertySubGroup>
+			<caf_h:scriptBlock id="showErrorModalScript" value="alert(&quot;hello&quot;);&#10;&#10;if(CAF.model(&quot;#{activePageBean.clientIds['postPaymentErrorModal']}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds['postPaymentErrorModal']}&quot;).refresh();&#10;} &#10;&#10;if(CAF.model(&quot;#{activePageBean.clientIds['postPaymentErrorModal']}&quot;)!=null) {&#10;	CAF.model(&quot;#{activePageBean.clientIds['postPaymentErrorModal']}&quot;).show();&#10;} " rendered="#{PaymentAndADIFilesDefaultviewView.showPostPaymentFileError==true}"></caf_h:scriptBlock></caf_h:panelPropertyGroup>
+			<caf_h:modalDialog id="postPaymentErrorModal" rendered="true" refreshOnShow="false" disableWhenHidden="false" lazy="false" twoPass="false" progressFlashOnComplete="false" progressUseHideShowEffect="false" progressDelay="0">
+				<f:facet name="title">
+					<caf_h:outputText value="Error" raw="true" id="htmlOutputText"></caf_h:outputText>
+				</f:facet>
+				<f:facet name="submit">
+
+					
+				</f:facet>
+				<f:facet name="cancel">
+					<caf_h:oneWayToggleButton value="OK" for="postPaymentErrorModal"
+						id="oneWayToggleButton"></caf_h:oneWayToggleButton>
+				</f:facet>
+				<f:facet name="other"></f:facet>
+				
+			<caf_h:outputText value="There has been an error with the transfer to OIC. An email has automatically been sent to Service Delivery. Check saas_finance_mailbox@gov.scot for the SR reference email. If that is not forthcoming then please follow-up manually." raw="true" id="htmlOutputText1"></caf_h:outputText>
+				
+			</caf_h:modalDialog>
+		
+			
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

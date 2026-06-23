@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/createADIJournal_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="createADIJournal_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/createADIJournal_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/createADIJournal_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/createADIJournal_WSD">
+          <xsd:complexType name="createADIJournal">
+            <xsd:sequence>
+              <xsd:element name="returns_batch_ref" nillable="true" type="xsd:string"/>
+              <xsd:element name="countOfReturns" nillable="true" type="xsd:string"/>
+              <xsd:element name="totalReturns" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="createADIJournalResponse">
+            <xsd:sequence>
+              <xsd:element name="isValid" nillable="true" type="xsd:string"/>
+              <xsd:element name="validationMessage" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="createADIJournal" type="tns:createADIJournal"/>
+			<xsd:element name="createADIJournalResponse" type="tns:createADIJournalResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="createADIJournal_WSD_PortType_createADIJournalResponse">
+    <wsdl:part name="parameters" element="tns:createADIJournalResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createADIJournal_WSD_PortType_createADIJournal">
+    <wsdl:part name="parameters" element="tns:createADIJournal">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="createADIJournal_WSD_PortType">
+    <wsdl:operation name="createADIJournal">
+      <wsdl:input message="tns:createADIJournal_WSD_PortType_createADIJournal">
+    </wsdl:input>
+      <wsdl:output message="tns:createADIJournal_WSD_PortType_createADIJournalResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_createADIJournal_WSD_Binder" type="tns:createADIJournal_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="createADIJournal">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_createADIJournal_WSD_Binder_createADIJournal" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="createADIJournal_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_createADIJournal_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_createADIJournal_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:createADIJournal_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

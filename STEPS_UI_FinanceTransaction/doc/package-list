@@ -1,0 +1,9 @@
+com.webmethods.caf
+com.webmethods.caf.is.wsclient.steps_ui_common.flow.sharedmessaging.createerrortag
+com.webmethods.caf.is.wsclient.steps_ui_finance.paymenttransaction.wsd.dropdownvalues_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.paymenttransaction.wsd.query_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.paymenttransaction.wsd.validatesearchparams_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.receipttransaction.wsd.dropdownvalues_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.receipttransaction.wsd.query_wsd
+com.webmethods.caf.paymenttransactions
+com.webmethods.caf.receipttransactions

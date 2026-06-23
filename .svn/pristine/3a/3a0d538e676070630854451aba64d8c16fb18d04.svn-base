@@ -1,0 +1,1401 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='ReceiptBatchingDefaultviewView' />
+  <property name='preferencesBean' value='ReceiptBatching' />
+  <design-time-attribute name='portlet' value='ReceiptBatching' />
+  <design-time-attribute name='convertedFile' value='true' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <design-time-attribute name='rolledUp' value='false' />
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='receiptBatchingForm' />
+    <property name='onclick' value=' ' />
+    <property name='ondblclick' value=' ' />
+    <property name='onkeydown' value=' ' />
+    <property name='onkeypress' value=' ' />
+    <property name='onkeyup' value=' ' />
+    <property name='onmousedown' value=' ' />
+    <property name='onmousemove' value=' ' />
+    <property name='onmouseout' value=' ' />
+    <property name='onmouseover' value=' ' />
+    <property name='onmouseup' value=' ' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='sharedMessagingBlockPanel' />
+      <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+        <property name='action' value='#{ReceiptBatchingDefaultviewView.createClientSideError}' signature='java.lang.String action()' />
+        <property name='id' value='clientSideMessageHiddenCmd' />
+        <property name='refresh' value='studDetailsForm:clientSideErrorBlockPanel' />
+        <property name='toggle' value='_none' />
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='AddressAndSharedMessagingScript' />
+        <property name='value' value='sharedMessaging=function(a,b,c) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorTitle&apos;]}&apos;).setValue(a);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorStyle&apos;]}&apos;).setValue(b);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenClientSideErrorMessage&apos;]}&apos;).setValue(c);&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;clientSideMessageHiddenCmd&apos;]}&apos;).raise();&#13;&#10;}&#13;&#10;' />
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='clientSideErrorBlockPanel' />
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorTitle' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.clientSideError.title}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorStyle' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.clientSideError.style}' />
+        </control>
+        <control component-type='javax.faces.HtmlInputHidden' renderer-type='com.webmethods.caf.faces.Hidden'>
+          <property name='id' value='hiddenClientSideErrorMessage' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.clientSideError.message}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='createErrorTagScript' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.createErrorTag.result.sharedMessage}' />
+        </control>
+      </control>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='errorBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateBatchDetailsErrorScript' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.validateBatchDetails.result.error_boolean}' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.validateBatchDetails.result.error_text};&#13;&#10;' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='getPaymentsErrorBlock' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.getPayments.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.getPayments.result.error_text};' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validateAddPaymentErrorScript' />
+          <property name='rendered' value='false' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.validateAddReceipt.result.ERROR_TEXT};' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='insertReturnedPaymentErrorScript' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.insertBatchPayments.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.insertBatchPayments.result.ERROR_TEXT};&#13;&#10;' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='CreateADIJournalErrorScript' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.createADIJournal.result.error_boolean == &apos;true&apos;}' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.createADIJournal.result.error_text}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='batchPropertyGroup' />
+      <property name='label' value='Receipt Batching ' />
+      <facet name='label'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.createBatchReference}' signature='java.lang.String action()' />
+          <property name='disabled' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isBatching}' />
+          <property name='id' value='newBatchButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value=' ' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='refresh' value='receiptBatchingForm' />
+          <property name='tabindex' value='1' />
+          <property name='toggle' value='_none' />
+          <property name='value' value='New Batch' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='disabled' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isBatchDetails}' />
+        <property name='id' value='batchDetailsSubGroup' />
+        <property name='label' value='Batch Details' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='batchRefPropertyLine' />
+          <property name='label' value='Batch Reference' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.batchDetails.batchReference}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='batchDatePropertyLine' />
+          <property name='label' value='Batch Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='batchDateInput' />
+            <property name='pattern' value='dd/MM/yyyy' />
+            <property name='showTime' value='false' />
+            <property name='tabindex' value='2' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.batchDetails.batchDate}' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='batchTotalPropertyLine' />
+          <property name='label' value='Batch Total' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept up to 7 numerical characters or 9 with a maximum of 2 decimal places' />
+              <property name='pattern' value='^([0]|[1-9][0-9]{0,6}|[1-9][0-9]{0,6}\.[0-9]{0,2}|[0-9]\.[0-9]{0,2})$' />
+            </validator>
+            <property name='id' value='batchTotal' />
+            <property name='maxlength' value='10' />
+            <property name='tabindex' value='3' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.batchDetails.batchTotal}' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='receiptTypePropertyLine' />
+          <property name='label' value='Receipt Type' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='receiptType' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;receiptActionHidden&apos;]}&apos;).raise(); &#9;&#9;&#13;&#10;' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='tabindex' value='4' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.batchDetails.receiptType}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem' />
+              <property name='itemLabel' value='Please Select' />
+              <property name='itemValue' value='0' />
+              <property name='value' value='0' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.receiptTypeProvider}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+            <property name='action' value='#{ReceiptBatchingDefaultviewView.completeBatchDetails}' signature='java.lang.String action()' />
+            <property name='id' value='receiptActionHidden' />
+            <property name='refresh' value='receiptBatchingForm:batchPropertyGroup, receiptBatchingForm:errorBlockPanel' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='disabled' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isAddReceipt}' />
+        <property name='id' value='AddReceiptSubGroup' />
+        <property name='label' value='Add Receipt' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='PayerPaymentPropertyLine' />
+          <property name='label' value='Payer Payment Id' />
+          <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Payer Payment Id must be a numeric value no greater than 10 characters in length' />
+              <property name='pattern' value='^([1-9]{1}[0-9]{0,9}?)$' />
+            </validator>
+            <property name='id' value='PayerPaymentIdText' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='tabindex' value='5' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.searchCriteria.payerPaymentId}' />
+            <property name='width' value='input10' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='FindSearchPropertyLine' />
+          <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{ReceiptBatchingDefaultviewView.findPayment}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='id' value='FindPaymentButton' />
+            <property name='onblur' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup, receiptBatchingForm:errorBlockPanel' />
+            <property name='tabindex' value='6' />
+            <property name='toggle' value='_none' />
+            <property name='value' value='Find Payment' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{ReceiptBatchingDefaultviewView.clearSearchCriteria}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='id' value='SearchPaymentButton' />
+            <property name='onclick' value='CAF.model(&apos;#{activePageBean.clientIds[&apos;hiddenSearchCommand&apos;]}&apos;).raise(); &#9;&#9;' />
+            <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup' />
+            <property name='tabindex' value='7' />
+            <property name='toggle' value='_none' />
+            <property name='value' value='Search Payments' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Hidden' renderer-type='com.webmethods.caf.faces.command.async.Hidden'>
+            <property name='id' value='hiddenSearchCommand' />
+            <property name='refresh' value='receiptBatchingForm:SearchPaymentModalDialog' />
+            <property name='toggle' value='receiptBatchingForm:SearchPaymentModalDialog' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='PayerTypePropertyLine' />
+          <property name='label' value='Payer Type' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='PayerTypeSelect' />
+            <property name='onclick' value=' ' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='tabindex' value='8' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='PayeeTypeItems' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.payeeTypeProvider}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='PayerTypeText' />
+            <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer_type}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='PayerReferencePropertyLine' />
+          <property name='label' value='Payer Reference' />
+          <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='PayerRefText' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer_ref}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='PayerReferenceReceiptPropertyLine' />
+          <property name='label' value='Payer Reference' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Payer reference must be a number no greater than 10 characters in length' />
+              <property name='pattern' value='^([1-9]{1}[0-9]{0,9}?)$' />
+            </validator>
+            <property name='id' value='PayerReferenceInputText' />
+            <property name='maxlength' value='10' />
+            <property name='onblur' value=' ' />
+            <property name='onchange' value=' ' />
+            <property name='onclick' value=' ' />
+            <property name='ondblclick' value=' ' />
+            <property name='onfocus' value=' ' />
+            <property name='onkeydown' value=' ' />
+            <property name='onkeypress' value=' ' />
+            <property name='onkeyup' value=' ' />
+            <property name='onmousedown' value=' ' />
+            <property name='onmousemove' value=' ' />
+            <property name='onmouseout' value=' ' />
+            <property name='onmouseover' value=' ' />
+            <property name='onmouseup' value=' ' />
+            <property name='onselect' value=' ' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='tabindex' value='9' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer_ref}' />
+            <property name='width' value='input8' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{ReceiptBatchingDefaultviewView.findPayer}' signature='java.lang.String action()' />
+            <property name='id' value='FindPayerButton' />
+            <property name='onclick' value='// Defect 190 StepsDefects - reset fields&#13;&#10;CAF.model(&apos;#{caf:cid(&apos;PayerInputText&apos;)}&apos;).setValue(&apos;&apos;);&#13;&#10;CAF.model(&apos;#{caf:cid(&apos;AmountInputText&apos;)}&apos;).setValue(&apos;&apos;); &#9;&#9;&#9;' />
+            <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='toggle' value='_none' />
+            <property name='value' value='Find Payer' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='PayerPropertyLine' />
+          <property name='label' value='Payer' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='PayerText' />
+            <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer}' />
+          </control>
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept alpha-numeric characters no greater than 100 characters in length' />
+              <property name='pattern' value='^([\w\s\-&apos;/+,.&amp;_\(\)]{0,100})$' />
+            </validator>
+            <property name='id' value='PayerInputText' />
+            <property name='maxlength' value='100' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='style' value='width: 261px' />
+            <property name='tabindex' value='10' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.payer}' />
+            <property name='width' value='input100' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='AmountPropertyLine' />
+          <property name='label' value='Amount' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept up to 7 numerical characters or 9 with a maximum of 2 decimal places' />
+              <property name='pattern' value='^([0]|[1-9][0-9]{0,6}|[1-9][0-9]{0,6}\.[0-9]{0,2}|[0-9]\.[0-9]{0,2})$' />
+            </validator>
+            <property name='id' value='AmountInputText' />
+            <property name='maxlength' value='10' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='tabindex' value='11' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.amount}' />
+            <property name='width' value='input6' />
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='AmountText' />
+            <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.amount}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='AwardTypePropertyLine' />
+          <property name='label' value='Award Type' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='StudAwardTypeSelect' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.award_type_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem6' />
+              <property name='itemLabel' value='Please Select' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectStudAwardTypes' />
+              <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isAllAwardTypes}' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.studAwardTypeProvider}' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectAllAwardTypes' />
+              <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isAllAwardTypes}' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.awardTypeProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='MethodPropertyLine' />
+          <property name='label' value='Method' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='MethodSelect' />
+            <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='tabindex' value='13' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.method_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem5' />
+              <property name='itemLabel' value='Please Select' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems2' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.methodProvider}' />
+            </control>
+          </control>
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='MethodText' />
+            <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.addReceipt.payment.method}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='AddReceiptBlockEdgePanel' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.addPayment}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isAddButton}' />
+              <property name='id' value='addButton' />
+              <property name='refresh' value='receiptBatchingForm:batchPropertyGroup, receiptBatchingForm:errorBlockPanel, ' />
+              <property name='tabindex' value='14' />
+              <property name='toggle' value='_none' />
+              <property name='value' value='Add' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.clearAddReceipt}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isAddButton}' />
+              <property name='id' value='clearAddReceiptButton' />
+              <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup' />
+              <property name='tabindex' value='15' />
+              <property name='toggle' value='_none' />
+              <property name='value' value='Clear Add Receipt' />
+            </control>
+          </facet>
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='validationScript' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isValidationMessagesPresent}' />
+          <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).show();&#13;&#10;&#9;&#9;//CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).refresh();&#13;&#10;}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='paymentScript' />
+          <property name='rendered' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isPaymentOkay}' />
+          <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;paymentAmountModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;paymentAmountModalDialog&apos;]}&apos;).show();&#13;&#10;&#9;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;paymentAmountModalDialog&apos;]}&apos;).refresh();&#13;&#10;}' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='disabled' value='#{!ReceiptBatchingDefaultviewView.receiptBatchingControl.isPosting}' />
+        <property name='id' value='batchReceiptsSubGroup' />
+        <property name='label' value='Batch Receipts' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='BatchReceiptsTable' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isPosting}' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.batchreceiptsProvider}' />
+          <property name='var' value='payment' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.batchreceiptsProvider.rowCount} Added Receipt(s)' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Receipt_type' />
+            <property name='sort' value='#{payment.receipt_type}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Receipt Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{payment.receipt_type}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer_payment_id' />
+            <property name='sort' value='#{payment.payer_payment_id}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText3' />
+                <property name='value' value='Payer Payment Id' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText4' />
+              <property name='value' value='#{payment.payer_payment_id}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.HiddenColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{payment.receipt_no}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer_type' />
+            <property name='sort' value='#{payment.payer_type}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='Payer Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{payment.payer_type}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer_ref' />
+            <property name='sort' value='#{payment.payer_ref}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='value' value='Payer Reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{payment.payer_ref}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer' />
+            <property name='sort' value='#{payment.payer}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText10' />
+                <property name='value' value='Payer' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText11' />
+              <property name='value' value='#{payment.payer}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Amount' />
+            <property name='sort' value='#{payment.amount}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText12' />
+                <property name='value' value='Amount' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText13' />
+              <property name='value' value='#{payment.amount}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Award_type' />
+            <property name='sort' value='#{payment.award_type}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText14' />
+                <property name='value' value='Award Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText15' />
+              <property name='value' value='#{payment.award_type}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Method' />
+            <property name='sort' value='#{payment.method}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText16' />
+                <property name='value' value='Method' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText17' />
+              <property name='value' value='#{payment.method}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payment_date' />
+            <property name='sort' value='#{payment.payment_date}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText18' />
+                <property name='value' value='Date Received' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <converter converter-id='javax.faces.DateTime'>
+                <property name='pattern' value='dd/MM/yyyy' />
+              </converter>
+              <property name='id' value='htmlOutputText19' />
+              <property name='value' value='#{payment.payment_date}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText5' />
+                <property name='value' value='UPDATE' />
+              </control>
+            </facet>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.editBatchReceipt}' signature='java.lang.String action()' />
+              <property name='id' value='editButton' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='receiptBatchingForm:editReceiptModalDialog' />
+              <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isReceipt}' />
+              <property name='tabindex' value='16' />
+              <property name='toggle' value='receiptBatchingForm:editReceiptModalDialog' />
+              <property name='value' value='Edit' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='receipt_no' />
+                <property name='value' value='#{ReceiptBatchingDefaultviewView.batchreceiptsProvider.receipt_no}' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.selectBatchReceipt}' signature='java.lang.String action()' />
+              <property name='id' value='removeButton' />
+              <property name='refresh' value='receiptBatchingForm:AddReceiptBlockEdgePanel' />
+              <property name='tabindex' value='17' />
+              <property name='toggle' value='receiptBatchingForm:removeReceiptModalDialog' />
+              <property name='value' value='Remove' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='receipt_no' />
+                <property name='value' value='#{ReceiptBatchingDefaultviewView.batchreceiptsProvider.receipt_no}' />
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='receiptTransationsTotalPropertyLine' />
+          <property name='label' value='Receipt Transactions Total' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isPosting}' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText3' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.batchReceipts.batchReceiptsTotal}' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <design-time-attribute name='rolledUp' value='false' />
+          <property name='id' value='batchReceiptsEdgePanel' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isPosting}' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.postBatch}' signature='java.lang.String action()' />
+              <property name='disabled' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isPostBatchLocked}' />
+              <property name='id' value='postBatchButton' />
+              <property name='refresh' value='receiptBatchingForm:batchPropertyGroup, receiptBatchingForm:errorBlockPanel' />
+              <property name='tabindex' value='18' />
+              <property name='toggle' value='_none' />
+              <property name='value' value='Post Batch' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='id' value='BatchReceiptsClearButton' />
+              <property name='onblur' value=' ' />
+              <property name='onclick' value=' ' />
+              <property name='ondblclick' value=' ' />
+              <property name='onfocus' value=' ' />
+              <property name='onkeydown' value=' ' />
+              <property name='onkeypress' value=' ' />
+              <property name='onkeyup' value=' ' />
+              <property name='onmousedown' value=' ' />
+              <property name='onmousemove' value=' ' />
+              <property name='onmouseout' value=' ' />
+              <property name='onmouseover' value=' ' />
+              <property name='onmouseup' value=' ' />
+              <property name='refresh' value='_none' />
+              <property name='tabindex' value='19' />
+              <property name='toggle' value='receiptBatchingForm:clearBatchReceiptsModalDialog' />
+              <property name='value' value='Cancel Batch' />
+            </control>
+          </facet>
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='successScript' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isSuccess}' />
+          <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;successModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;successModalDialog&apos;]}&apos;).show();&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;successModalDialog&apos;]}&apos;).refresh();&#13;&#10;}' />
+        </control>
+        <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+          <property name='id' value='batchReceiptsValidationMessage' />
+          <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isValidationMessagesPresent}' />
+          <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).show();&#13;&#10;&#9;&#9;//CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).refresh();&#13;&#10;}' />
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='validationModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText1' />
+          <property name='value' value='Validation Messages' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='receiptBatchingForm:validationModalDialog' />
+          <property name='id' value='oneWayToggleButton1' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.clearValidationMessages}' signature='java.lang.String action()' />
+          <property name='id' value='okToggleButton' />
+          <property name='refresh' value='_none' />
+          <property name='rendered' value='false' />
+          <property name='toggle' value='receiptBatchingForm:validationModalDialog' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+        <property name='id' value='validationBlockPanel' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='asyncTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.validationMessagesProvider}' />
+          <property name='var' value='validationMessage' />
+          <property name='width' value='100%' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText2' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.validationMessagesProvider.rowCount} Validation Messages' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <property name='id' value='prevNext' />
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='id' value='blockPanel' />
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                  <property name='id' value='dataTotal' />
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='htmlTableColumn' />
+            <property name='label' value='Validation Message' />
+            <property name='sort' value='#{validationMessage}' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText1' />
+                <property name='value' value='Validation Message' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText' />
+              <property name='value' value='#{validationMessage}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='SearchPaymentModalDialog' />
+      <property name='refreshOnShow' value='true' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText2' />
+          <property name='value' value='Search Payments' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.cancelSearch}' signature='java.lang.String action()' />
+          <property name='id' value='CancelSearchPaymentsButton' />
+          <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup' />
+          <property name='tabindex' value='26' />
+          <property name='toggle' value='receiptBatchingForm:SearchPaymentModalDialog' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='SearchCriteriaSubGroup' />
+        <property name='label' value='Search Criteria' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine' />
+          <property name='label' value='Payer Reference' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Payer reference must be a number no greater than 10 characters in length' />
+              <property name='pattern' value='^([1-9\*]{1}[0-9\*]{0,9}?)$' />
+            </validator>
+            <property name='id' value='SearchPayerRefIdInputText' />
+            <property name='tabindex' value='19' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.searchCriteria.payerRefId}' />
+            <property name='width' value='input10' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine3' />
+          <property name='label' value='Amount' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept up to 7 numerical characters or 9 with a maximum of 2 decimal places' />
+              <property name='pattern' value='^([0]|[1-9][0-9\*]{0,6}|[1-9][0-9]{0,6}\.[0-9]{0,2}|[0-9]\.[0-9]{0,2})$' />
+            </validator>
+            <property name='id' value='searchAmount' />
+            <property name='tabindex' value='20' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.searchCriteria.amount}' />
+            <property name='width' value='input10' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine1' />
+          <property name='label' value='Method' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='methodSelect' />
+            <property name='tabindex' value='21' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.searchCriteria.method}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem1' />
+              <property name='itemLabel' value='Please Select' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems3' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.methodProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='id' value='propertyLine2' />
+          <property name='label' value='Payment Date' />
+          <control component-type='com.webmethods.caf.faces.input.DateInput' renderer-type='com.webmethods.caf.faces.input.DateInput'>
+            <property name='id' value='dateInput' />
+            <property name='pattern' value='dd/MM/yyyy' />
+            <property name='showTime' value='false' />
+            <property name='showTimezone' value='false' />
+            <property name='tabindex' value='22' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.searchCriteria.paymentDate}' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.BlockEdgePanel' renderer-type='com.webmethods.caf.faces.panel.BlockEdgePanel'>
+          <property name='id' value='blockEdgePanel' />
+          <facet name='leftEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.searchPayments}' signature='java.lang.String action()' />
+              <property name='id' value='SearchPaymentsSearchButton' />
+              <property name='refresh' value='receiptBatchingForm:SearchPaymentModalDialog, receiptBatchingForm:errorBlockPanel' />
+              <property name='tabindex' value='23' />
+              <property name='toggle' value='_none' />
+              <property name='value' value='Search' />
+            </control>
+          </facet>
+          <facet name='rightEdge'>
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.clearSearchCriteria}' signature='java.lang.String action()' />
+              <property name='id' value='searchCriteriaClearButton' />
+              <property name='refresh' value='receiptBatchingForm:SearchCriteriaSubGroup' />
+              <property name='tabindex' value='24' />
+              <property name='toggle' value='_none' />
+              <property name='value' value='Clear' />
+            </control>
+          </facet>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <design-time-attribute name='rolledUp' value='false' />
+        <property name='id' value='SearchResultsSubGroup' />
+        <property name='label' value='Search Results' />
+        <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isSearched}' />
+        <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+          <design-time-attribute name='rolledUp' value='true' />
+          <design-time-attribute name='controlGetterMethod' value='getSearchResultsTable' />
+          <property name='fixedHeight' value='' />
+          <property name='footerClass' value='portlet-section-footer' />
+          <property name='headerClass' value='portlet-section-subheader' />
+          <property name='id' value='SearchResultsTable' />
+          <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+          <property name='rows' value='10' />
+          <property name='selectedRowClass' value='portlet-section-selected' />
+          <property name='value' value='#{ReceiptBatchingDefaultviewView.paymentsProvider}' />
+          <property name='var' value='payment' />
+          <facet name='header'>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.getPayments.result.numberOfPayments} Result(s)' />
+            </control>
+          </facet>
+          <facet name='footer'>
+            <control component-type='com.webmethods.caf.faces.table.PrevNext' renderer-type='com.webmethods.caf.faces.table.PrevNext'>
+              <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+                <property name='style' value='text-align:center;' />
+                <control component-type='com.webmethods.caf.faces.table.DataTotal' renderer-type='com.webmethods.caf.faces.table.DataTotal'>
+                </control>
+              </control>
+            </control>
+          </facet>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer_payment_id' />
+            <property name='sort' value='#{payment.payer_payment_id}' />
+            <property name='width' value='128px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='style' value='width: 125px' />
+                <property name='value' value='Payer Payment Id' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{payment.payer_payment_id}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Type' />
+            <property name='sort' value='#{payment.type}' />
+            <property name='width' value='54px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='style' value='width: 67px' />
+                <property name='value' value='Payer Type' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText1' />
+              <property name='value' value='#{payment.type}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer_ref' />
+            <property name='sort' value='#{payment.payer_ref}' />
+            <property name='width' value='81px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText2' />
+                <property name='style' value='width: 115px' />
+                <property name='value' value='Payer Reference' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText3' />
+              <property name='value' value='#{payment.payer_ref}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payer' />
+            <property name='sort' value='#{payment.payer}' />
+            <property name='width' value='27px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='value' value='Payer' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='value' value='#{payment.payer}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Amount' />
+            <property name='sort' value='#{payment.amount}' />
+            <property name='width' value='20px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText4' />
+                <property name='value' value='Amount' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText5' />
+              <property name='value' value='#{payment.amount}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Method' />
+            <property name='sort' value='#{payment.method}' />
+            <property name='width' value='41px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText6' />
+                <property name='value' value='Method' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText7' />
+              <property name='value' value='#{payment.method}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='label' value='Payment_date' />
+            <property name='sort' value='#{payment.payment_date}' />
+            <property name='width' value='82px' />
+            <facet name='header'>
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText8' />
+                <property name='style' value='width: 76px' />
+                <property name='value' value='Payment Date' />
+              </control>
+            </facet>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='htmlOutputText9' />
+              <property name='value' value='#{payment.payment_date}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.table.Column' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+            <property name='id' value='column' />
+            <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+              <property name='action' value='#{ReceiptBatchingDefaultviewView.selectPayment}' signature='java.lang.String action()' />
+              <property name='id' value='selectPaymentButton' />
+              <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup, receiptBatchingForm:errorBlockPanel' />
+              <property name='tabindex' value='25' />
+              <property name='toggle' value='receiptBatchingForm:SearchPaymentModalDialog' />
+              <property name='value' value='Select Payment' />
+              <control component-type='javax.faces.Parameter' renderer-type=''>
+                <property name='name' value='payeePaymentId' />
+                <property name='value' value='#{ReceiptBatchingDefaultviewView.paymentsProvider.payer_payment_id}' />
+              </control>
+            </control>
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.output.Script' renderer-type='com.webmethods.caf.faces.output.Script'>
+        <property name='id' value='script' />
+        <property name='rendered' value='#{ReceiptBatchingDefaultviewView.receiptBatchingControl.isValidationMessagesPresent}' />
+        <property name='value' value='if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationBlockPanel&apos;]}&apos;).refresh();&#13;&#10;}&#13;&#10;&#13;&#10;if(CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;)!=null) {&#13;&#10;&#9;CAF.model(&apos;#{activePageBean.clientIds[&apos;validationModalDialog&apos;]}&apos;).show();&#13;&#10;} ' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='editReceiptModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText4' />
+          <property name='value' value='Edit Receipt' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.updateReceipt}' signature='java.lang.String action()' />
+          <property name='id' value='editUpdateButton' />
+          <property name='refresh' value='receiptBatchingForm:batchReceiptsSubGroup' />
+          <property name='tabindex' value='33' />
+          <property name='toggle' value='receiptBatchingForm:editReceiptModalDialog' />
+          <property name='value' value='Update' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='editReceiptModalDialog' />
+          <property name='id' value='oneWayToggleButton' />
+          <property name='tabindex' value='34' />
+          <property name='value' value='Cancel' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+        <property name='id' value='propertySubGroup' />
+        <property name='label' value='Payment' />
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Payer Type' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='editPayerType' />
+            <property name='readonly' value='true' />
+            <property name='tabindex' value='27' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.payer_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems4' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.payeeTypeProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Payer Reference' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='editPayerReference' />
+            <property name='readonly' value='true' />
+            <property name='tabindex' value='28' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.payer_ref}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Payer' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept alpha-numeric characters no greater than 100 characters in length' />
+              <property name='pattern' value='^([\w\s\-&apos;&amp;_\(\)]{0,100})$' />
+            </validator>
+            <property name='id' value='editPayer' />
+            <property name='maxlength' value='100' />
+            <property name='tabindex' value='29' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.payer}' />
+            <property name='width' value='input20' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Amount' />
+          <control component-type='javax.faces.HtmlInputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <validator validator-id='com.webmethods.caf.faces.validator.RegExp'>
+              <property name='customErrorMsg' value='Can only accept up to 7 numerical characters or 9 with a maximum of 2 decimal places' />
+              <property name='pattern' value='^([0]|[1-9][0-9]{0,6}|[1-9][0-9]{0,6}\.[0-9]{0,2}|[0-9]\.[0-9]{0,2})$' />
+            </validator>
+            <property name='id' value='editAmount' />
+            <property name='maxlength' value='9' />
+            <property name='tabindex' value='30' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.amount}' />
+            <property name='width' value='input6' />
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Award Type' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='editAwardType' />
+            <property name='tabindex' value='31' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.award_type_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem2' />
+              <property name='itemLabel' value='Please Select' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='selectItems5' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.awardTypeProvider}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.PropertyLine' renderer-type='com.webmethods.caf.faces.panel.PropertyLine'>
+          <property name='label' value='Method' />
+          <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+            <property name='disabledClass' value='disabled' />
+            <property name='enabledClass' value='enabled' />
+            <property name='id' value='editMethod' />
+            <property name='tabindex' value='32' />
+            <property name='value' value='#{ReceiptBatchingDefaultviewView.editReceipt.receipt.method_value}' />
+            <property name='width' value='input20' />
+            <control component-type='javax.faces.SelectItem' renderer-type=''>
+              <property name='id' value='selectItem3' />
+              <property name='itemLabel' value='Please Select' />
+            </control>
+            <control component-type='javax.faces.SelectItems' renderer-type=''>
+              <property name='id' value='editSelectMethod' />
+              <property name='value' value='#{ReceiptBatchingDefaultviewView.methodProvider}' />
+            </control>
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='removeReceiptModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText5' />
+          <property name='value' value='Remove Receipt' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.removeBatchReceipt}' signature='java.lang.String action()' />
+          <property name='id' value='yesButton' />
+          <property name='refresh' value='receiptBatchingForm:batchReceiptsSubGroup' />
+          <property name='tabindex' value='35' />
+          <property name='toggle' value='receiptBatchingForm:removeReceiptModalDialog' />
+          <property name='value' value='Yes' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='removeReceiptModalDialog' />
+          <property name='id' value='cancelReceiptToggleButton' />
+          <property name='tabindex' value='36' />
+          <property name='value' value='No' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText9' />
+        <property name='style' value='font-size: 16; font-weight: bold; color: red;' />
+        <property name='value' value='Do you want to remove this receipt from the batch?' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='true' />
+      <property name='id' value='clearBatchReceiptsModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText7' />
+          <property name='value' value='Cancel Batch Receipts' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.cancelBatch}' signature='java.lang.String action()' />
+          <property name='id' value='clearBatchReceiptsYesButton' />
+          <property name='refresh' value='receiptBatchingForm:batchReceiptsSubGroup, receiptBatchingForm:AddReceiptSubGroup, receiptBatchingForm:batchDetailsSubGroup, receiptBatchingForm:newBatchButton' />
+          <property name='tabindex' value='37' />
+          <property name='toggle' value='receiptBatchingForm:clearBatchReceiptsModalDialog' />
+          <property name='value' value='Yes' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.toggle.OneWayToggleButton' renderer-type='com.webmethods.caf.faces.toggle.OneWayToggleButton'>
+          <property name='for' value='clearBatchReceiptsModalDialog' />
+          <property name='id' value='oneWayToggleButton2' />
+          <property name='tabindex' value='38' />
+          <property name='value' value='No' />
+        </control>
+      </facet>
+      <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+        <property name='id' value='htmlOutputText8' />
+        <property name='style' value='font-size: 16; font-weight: bold; color: red;' />
+        <property name='value' value='Do you want to cancel this receipt batch?' />
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='paymentAmountModalDialog' />
+      <facet name='title'>
+        <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+          <property name='id' value='htmlOutputText6' />
+          <property name='value' value='Payment Amount' />
+        </control>
+      </facet>
+      <facet name='submit'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.addToBatchReceipt}' signature='java.lang.String action()' />
+          <property name='id' value='yesPaymentButton' />
+          <property name='refresh' value='receiptBatchingForm:AddReceiptSubGroup, receiptBatchingForm:errorBlockPanel, receiptBatchingForm:batchReceiptsSubGroup' />
+          <property name='tabindex' value='39' />
+          <property name='toggle' value='receiptBatchingForm:paymentAmountModalDialog' />
+          <property name='value' value='Yes' />
+        </control>
+      </facet>
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.clearPaymentMessage}' signature='java.lang.String action()' />
+          <property name='id' value='noPaymentToggleButton' />
+          <property name='refresh' value='_none' />
+          <property name='tabindex' value='40' />
+          <property name='toggle' value='receiptBatchingForm:paymentAmountModalDialog' />
+          <property name='value' value='No' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText11' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='The amount is greater than the total sum of payments made to the student for the selected Award Type. ' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow2' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell2' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow1' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell1' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText13' />
+            <property name='style' value='font-size: 14; font-weight: bold; ' />
+            <property name='value' value='Click the &apos;No&apos; button and change the Amount and /or the Award Type, or select &apos;Yes&apos; to add this payment to the batch?' />
+          </control>
+        </control>
+      </control>
+    </control>
+    <control component-type='com.webmethods.caf.faces.panel.ModalDialog' renderer-type='com.webmethods.caf.faces.panel.ModalDialog'>
+      <design-time-attribute name='rolledUp' value='false' />
+      <property name='id' value='successModalDialog' />
+      <facet name='cancel'>
+        <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+          <property name='action' value='#{ReceiptBatchingDefaultviewView.resetSuccess}' signature='java.lang.String action()' />
+          <property name='id' value='successToggleButton' />
+          <property name='onblur' value=' ' />
+          <property name='onclick' value='#{ReceiptBatchingDefaultviewView.runReceiptBatchScript}' />
+          <property name='ondblclick' value=' ' />
+          <property name='onfocus' value=' ' />
+          <property name='onkeydown' value=' ' />
+          <property name='onkeypress' value=' ' />
+          <property name='onkeyup' value=' ' />
+          <property name='onmousedown' value=' ' />
+          <property name='onmousemove' value=' ' />
+          <property name='onmouseout' value=' ' />
+          <property name='onmouseover' value=' ' />
+          <property name='onmouseup' value=' ' />
+          <property name='tabindex' value='41' />
+          <property name='toggle' value='receiptBatchingForm:successModalDialog' />
+          <property name='value' value='OK' />
+        </control>
+      </facet>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow3' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell3' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText12' />
+            <property name='style' value='font-size: 14; font-weight: bold; color: green;' />
+            <property name='value' value='Batch has been posted successfully' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow4' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell4' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow5' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell5' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText14' />
+            <property name='style' value='font-size: 12; font-weight: bold; ' />
+            <property name='value' value='Batch Reference:          #{ReceiptBatchingDefaultviewView.batchDetails.batchReference}' />
+          </control>
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow6' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell6' />
+        </control>
+      </control>
+      <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+        <property name='id' value='staticRow7' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+          <property name='id' value='staticCell7' />
+          <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+            <property name='id' value='htmlOutputText15' />
+            <property name='style' value='font-size: 12; font-weight: bold;' />
+            <property name='value' value='Total Value of Batch:          &#163;#{ReceiptBatchingDefaultviewView.batchDetails.batchTotal}' />
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

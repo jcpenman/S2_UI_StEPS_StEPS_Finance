@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/checkStudentsPayments_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="checkStudentsPayments_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/checkStudentsPayments_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/checkStudentsPayments_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/checkStudentsPayments_WSD">
+          
+          <xsd:complexType name="checkStudentsPayments">
+            <xsd:sequence>
+              <xsd:element name="payer_reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="award_type" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="checkStudentsPaymentsResponse">
+            <xsd:sequence>
+              <xsd:element name="paymentMessage" nillable="true" type="xsd:string"/>
+              <xsd:element name="amountValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="Awards" nillable="true" type="tns:ArrayOfAwardTypes"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="AwardTypes">
+            <xsd:sequence>
+              <xsd:element name="type" nillable="true" type="xsd:string"/>
+              <xsd:element name="description" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfAwardTypes">
+<xsd:sequence>
+			<xsd:element name="ArrayOfAwardTypesItem" type="tns:AwardTypes" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="checkStudentsPayments" type="tns:checkStudentsPayments"/>
+			<xsd:element name="checkStudentsPaymentsResponse" type="tns:checkStudentsPaymentsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="checkStudentsPayments_WSD_PortType_checkStudentsPaymentsResponse">
+    <wsdl:part name="parameters" element="tns:checkStudentsPaymentsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="checkStudentsPayments_WSD_PortType_checkStudentsPayments">
+    <wsdl:part name="parameters" element="tns:checkStudentsPayments">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="checkStudentsPayments_WSD_PortType">
+    <wsdl:operation name="checkStudentsPayments">
+      <wsdl:input message="tns:checkStudentsPayments_WSD_PortType_checkStudentsPayments">
+    </wsdl:input>
+      <wsdl:output message="tns:checkStudentsPayments_WSD_PortType_checkStudentsPaymentsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_checkStudentsPayments_WSD_Binder" type="tns:checkStudentsPayments_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="checkStudentsPayments">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_checkStudentsPayments_WSD_Binder_checkStudentsPayments" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="checkStudentsPayments_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_checkStudentsPayments_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_checkStudentsPayments_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:checkStudentsPayments_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

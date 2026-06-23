@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getPostLockedFlag_WSC" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getPostLockedFlag_WSC" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getPostLockedFlag_WSC">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getPostLockedFlag_WSC" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getPostLockedFlag_WSC">
+          <xsd:complexType name="checkLockFile">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="checkLockFileResponse">
+            <xsd:sequence>
+              <xsd:element name="fileExists" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="checkLockFile" type="tns:checkLockFile"/>
+			<xsd:element name="checkLockFileResponse" type="tns:checkLockFileResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getPostLockedFlag_WSC_PortType_checkLockFileResponse">
+    <wsdl:part name="parameters" element="tns:checkLockFileResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getPostLockedFlag_WSC_PortType_checkLockFile">
+    <wsdl:part name="parameters" element="tns:checkLockFile">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getPostLockedFlag_WSC_PortType">
+    <wsdl:operation name="checkLockFile">
+      <wsdl:input message="tns:getPostLockedFlag_WSC_PortType_checkLockFile">
+    </wsdl:input>
+      <wsdl:output message="tns:getPostLockedFlag_WSC_PortType_checkLockFileResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_getPostLockedFlag_WSC_Binder" type="tns:getPostLockedFlag_WSC_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="checkLockFile">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_getPostLockedFlag_WSC_Binder_checkLockFile" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getPostLockedFlag_WSC">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_getPostLockedFlag_WSC_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_getPostLockedFlag_WSC_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getPostLockedFlag_WSC"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

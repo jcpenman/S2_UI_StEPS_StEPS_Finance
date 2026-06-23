@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf13735361076950" configfile="/STEPS_UI_PaymentError/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="PaymentProcessErrors/*" x="122" y="178" id="pf13735374086871" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf13735374086882" path="PaymentProcessErrors/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="PaymentProcessErrors/default.view" x="338" y="178" id="pf13735374086883" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf13735374086882" path="/PaymentProcessErrors/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="PaymentValidationErrors/*" x="122" y="562" id="pf13735374086884" referenceLink="//@navigationRule.1/@fromViewId|" outlinks="pf13735374086885" path="PaymentValidationErrors/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="PaymentValidationErrors/default.view" x="338" y="562" id="pf13735374086886" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" inlinks="pf13735374086885" path="/PaymentValidationErrors/default.view"/>
+  <links id="pf13735374086882" target="pf13735374086883" source="pf13735374086871" outcome="default"/>
+  <links id="pf13735374086885" target="pf13735374086886" source="pf13735374086884" outcome="default"/>
+</pageflow:Pageflow>

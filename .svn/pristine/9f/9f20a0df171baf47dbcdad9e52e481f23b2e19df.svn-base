@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getBatchReference_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="getBatchReference_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getBatchReference_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getBatchReference_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/getBatchReference_WSD">
+          <xsd:complexType name="getBatchReference">
+            <xsd:sequence>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getBatchReferenceResponse">
+            <xsd:sequence>
+              <xsd:element name="batch_reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="getBatchReference" type="tns:getBatchReference"/>
+			<xsd:element name="getBatchReferenceResponse" type="tns:getBatchReferenceResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getBatchReference_WSD_PortType_getBatchReference">
+    <wsdl:part name="parameters" element="tns:getBatchReference">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getBatchReference_WSD_PortType_getBatchReferenceResponse">
+    <wsdl:part name="parameters" element="tns:getBatchReferenceResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getBatchReference_WSD_PortType">
+    <wsdl:operation name="getBatchReference">
+      <wsdl:input message="tns:getBatchReference_WSD_PortType_getBatchReference">
+    </wsdl:input>
+      <wsdl:output message="tns:getBatchReference_WSD_PortType_getBatchReferenceResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_getBatchReference_WSD_Binder" type="tns:getBatchReference_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getBatchReference">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_getBatchReference_WSD_Binder_getBatchReference" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getBatchReference_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_getBatchReference_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_getBatchReference_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:getBatchReference_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

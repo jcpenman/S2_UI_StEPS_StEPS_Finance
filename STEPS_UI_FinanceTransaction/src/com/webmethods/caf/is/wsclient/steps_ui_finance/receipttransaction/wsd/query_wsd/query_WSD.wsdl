@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http:/WMSTEPSIS/STEPS_UI_Finance/ReceiptTransaction/WSD/query_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="query_WSD" targetNamespace="http:/WMSTEPSIS/STEPS_UI_Finance/ReceiptTransaction/WSD/query_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http:/WMSTEPSIS/STEPS_UI_Finance/ReceiptTransaction/WSD/query_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http:/WMSTEPSIS/STEPS_UI_Finance/ReceiptTransaction/WSD/query_WSD">
+          
+          <xsd:complexType name="invokeReceiptTransactionQuery">
+            <xsd:sequence>
+              <xsd:element name="receiptId" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="dateReceived" nillable="true" type="xsd:string"/>
+              <xsd:element name="type" nillable="true" type="xsd:string"/>
+              <xsd:element name="status" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeId" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="batchDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="batchReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="maxNoOfRecords" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="invokeReceiptTransactionQueryResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="Results" nillable="true" type="tns:ArrayOfReceiptTransactionSearchResult"/>
+              <xsd:element name="transactionCount" nillable="true" type="xsd:string"/>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ReceiptTransactionSearchResult">
+            <xsd:sequence>
+              <xsd:element name="receiptId" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="receivedDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="batchDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptType" nillable="true" type="xsd:string"/>
+              <xsd:element name="status" nillable="true" type="xsd:string"/>
+              <xsd:element name="receiptBatchReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedBy" nillable="true" type="xsd:string"/>
+              <xsd:element name="lastUpdatedOn" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfReceiptTransactionSearchResult">
+<xsd:sequence>
+			<xsd:element name="ArrayOfReceiptTransactionSearchResultItem" type="tns:ReceiptTransactionSearchResult" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="invokeReceiptTransactionQuery" type="tns:invokeReceiptTransactionQuery"/>
+			<xsd:element name="invokeReceiptTransactionQueryResponse" type="tns:invokeReceiptTransactionQueryResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="query_WSD_PortType_invokeReceiptTransactionQueryResponse">
+    <wsdl:part name="parameters" element="tns:invokeReceiptTransactionQueryResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="query_WSD_PortType_invokeReceiptTransactionQuery">
+    <wsdl:part name="parameters" element="tns:invokeReceiptTransactionQuery">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="query_WSD_PortType">
+    <wsdl:operation name="invokeReceiptTransactionQuery">
+      <wsdl:input message="tns:query_WSD_PortType_invokeReceiptTransactionQuery">
+    </wsdl:input>
+      <wsdl:output message="tns:query_WSD_PortType_invokeReceiptTransactionQueryResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_ReceiptTransaction_WSD_query_WSD_Binder" type="tns:query_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="invokeReceiptTransactionQuery">
+      <soap:operation soapAction="STEPS_UI_Finance_ReceiptTransaction_WSD_query_WSD_Binder_invokeReceiptTransactionQuery" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="query_WSD">
+    <wsdl:port name="STEPS_UI_Finance_ReceiptTransaction_WSD_query_WSD_Port" binding="tns:STEPS_UI_Finance_ReceiptTransaction_WSD_query_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.ReceiptTransaction.WSD:query_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

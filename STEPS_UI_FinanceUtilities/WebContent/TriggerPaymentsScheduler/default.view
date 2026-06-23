@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='TriggerPaymentsSchedulerDefaultviewView' />
+  <property name='preferencesBean' value='TriggerPaymentsScheduler' />
+  <design-time-attribute name='portlet' value='TriggerPaymentsScheduler' />
+  <control component-type='com.webmethods.caf.faces.output.ErrorMessages' renderer-type='com.webmethods.caf.faces.output.ErrorMessages'>
+  </control>
+  <control component-type='javax.faces.HtmlForm' renderer-type='javax.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='defaultForm' />
+    <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+      <property name='action' value='#{TriggerPaymentsSchedulerDefaultviewView.paymentsScheduler.refresh}' />
+      <property name='disabled' value='#{!securityRoles[&quot;SupportAllRoles&quot;]}' />
+      <property name='id' value='triggerPaymentsSchedulerButton' />
+      <property name='onclick' value='alert(&apos;Payments job started ...&apos;);' />
+      <property name='value' value='Trigger Payments Scheduler' />
+    </control>
+  </control>
+</view>

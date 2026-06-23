@@ -1,0 +1,16 @@
+com.webmethods.caf
+com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.checkreceiptsspreadsheet_wsd
+com.webmethods.caf.is.wsclient.steps_payments.returns.wsd.triggermainprocessreturns_wsd
+com.webmethods.caf.is.wsclient.steps_ui_common.wsd.sharedmessaging.createerrortag_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.batchreceiptmenu_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.checkstudentspayments_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.createadijournal_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getbatchreference_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getnextbatchref_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.getpostlockedflag_wsc
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.insertbatchpayments_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.searchpayments_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validateaddreceipt_wsd
+com.webmethods.caf.is.wsclient.steps_ui_finance.batchreceipts.wsd.validatebatchdetails_wsd
+com.webmethods.caf.receiptbatching
+com.webmethods.caf.runreceiptbatch

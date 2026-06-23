@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<wsdl:definitions name="STEPS_UI_Common_Flow_SharedMessaging" targetNamespace="http://192.168.186.57/"
+			xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+			xmlns:tns="http://192.168.186.57/"
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+			xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+			xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+	<wsdl:types>
+        <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://localhost/STEPS_UI_Common/Flow/SharedMessaging/createErrorTag" xmlns:tns="http://localhost/STEPS_UI_Common/Flow/SharedMessaging/createErrorTag">
+          <xsd:complexType name="__createErrorTag">
+            <xsd:sequence>
+              <xsd:element name="title" nillable="true" type="xsd:string"/>
+              <xsd:element name="style" nillable="true" type="xsd:string"/>
+              <xsd:element name="message" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="__createErrorTagResponse">
+            <xsd:sequence>
+              <xsd:element name="sharedMessage" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        </xsd:schema>
+
+	</wsdl:types>
+	
+	<wsdl:message name="createErrorTagInput">
+		<wsdl:part name="title" type="xsd:string"/>
+		<wsdl:part name="style" type="xsd:string"/>
+		<wsdl:part name="message" type="xsd:string"/>
+	</wsdl:message>
+	
+	<wsdl:message name="createErrorTagOutput">
+		<wsdl:part name="sharedMessage" type="xsd:string"/>
+	</wsdl:message>
+	<wsdl:portType name="STEPS_UI_Common_Flow_SharedMessagingPortType">
+		<wsdl:operation name="createErrorTag">
+			<wsdl:input message="tns:createErrorTagInput"/>
+			<wsdl:output message="tns:createErrorTagOutput"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="STEPS_UI_Common_Flow_SharedMessagingBinding" type="tns:STEPS_UI_Common_Flow_SharedMessagingPortType">
+		<soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="createErrorTag">
+			<soap:operation soapAction=""/>
+			<wsdl:input>
+				<soap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="http://192.168.186.57/STEPS_UI_Common.Flow.SharedMessaging" use="encoded"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" namespace="http://192.168.186.57/STEPS_UI_Common.Flow.SharedMessaging" use="encoded"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="STEPS_UI_Common_Flow_SharedMessagingService">
+		<wsdl:port name="STEPS_UI_Common_Flow_SharedMessagingPort0" binding="tns:STEPS_UI_Common_Flow_SharedMessagingBinding">
+			<soap:address location="http://192.168.186.57:5555/soap/rpc"/>
+		</wsdl:port>
+	</wsdl:service>
+	</wsdl:definitions>

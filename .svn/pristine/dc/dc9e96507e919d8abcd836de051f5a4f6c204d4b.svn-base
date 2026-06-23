@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/PaymentTransaction/WSD/validateSearchParams_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="validateSearchParams_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/PaymentTransaction/WSD/validateSearchParams_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/PaymentTransaction/WSD/validateSearchParams_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/PaymentTransaction/WSD/validateSearchParams_WSD">
+          
+          <xsd:complexType name="validateSearchCriteria">
+            <xsd:sequence>
+              <xsd:element name="searchCriteria" nillable="true" type="tns:PaymentTransactionSearchResult"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="PaymentTransactionSearchResult">
+            <xsd:sequence>
+              <xsd:element name="payeePaymentId" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="payeeType" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="paidDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="dateReturned" nillable="true" type="xsd:string"/>
+              <xsd:element name="status" nillable="true" type="xsd:string"/>
+              <xsd:element name="batchReference" nillable="true" type="xsd:string"/>
+              <xsd:element name="processDate" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="validateSearchCriteriaResponse">
+            <xsd:sequence>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="validateSearchCriteria" type="tns:validateSearchCriteria"/>
+			<xsd:element name="validateSearchCriteriaResponse" type="tns:validateSearchCriteriaResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateSearchParams_WSD_PortType_validateSearchCriteria">
+    <wsdl:part name="parameters" element="tns:validateSearchCriteria">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="validateSearchParams_WSD_PortType_validateSearchCriteriaResponse">
+    <wsdl:part name="parameters" element="tns:validateSearchCriteriaResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="validateSearchParams_WSD_PortType">
+    <wsdl:operation name="validatePaymentSearchParameters">
+      <wsdl:input message="tns:validateSearchParams_WSD_PortType_validateSearchCriteria">
+    </wsdl:input>
+      <wsdl:output message="tns:validateSearchParams_WSD_PortType_validateSearchCriteriaResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_PaymentTransaction_WSD_validateSearchParams_WSD_Binder" type="tns:validateSearchParams_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="validatePaymentSearchParameters">
+      <soap:operation soapAction="STEPS_UI_Finance_PaymentTransaction_WSD_validateSearchParams_WSD_Binder_validatePaymentSearchParameters" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="validateSearchParams_WSD">
+    <wsdl:port name="STEPS_UI_Finance_PaymentTransaction_WSD_validateSearchParams_WSD_Port" binding="tns:STEPS_UI_Finance_PaymentTransaction_WSD_validateSearchParams_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.PaymentTransaction.WSD:validateSearchParams_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

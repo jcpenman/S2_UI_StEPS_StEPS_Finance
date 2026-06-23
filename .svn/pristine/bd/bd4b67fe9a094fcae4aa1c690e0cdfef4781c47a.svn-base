@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/insertBatchPayments_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="insertBatchPayments_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/insertBatchPayments_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/insertBatchPayments_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/insertBatchPayments_WSD">
+          
+          <xsd:complexType name="insertBatchPayments">
+            <xsd:sequence>
+              <xsd:element name="Receipts" nillable="true" type="tns:ArrayOfReceipts"/>
+              <xsd:element name="user_in" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="Receipts">
+            <xsd:sequence>
+              <xsd:element name="payer_payment_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer_ref" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="award_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="award_type_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="method_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="receipt_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="receipt_type_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="receipt_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_date" nillable="true" type="xsd:string"/>
+              <xsd:element name="batch_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfReceipts">
+<xsd:sequence>
+			<xsd:element name="ArrayOfReceiptsItem" type="tns:Receipts" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="insertBatchPaymentsResponse">
+            <xsd:sequence>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="ERROR_TEXT" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        			<xsd:element name="insertBatchPayments" type="tns:insertBatchPayments"/>
+			<xsd:element name="insertBatchPaymentsResponse" type="tns:insertBatchPaymentsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="insertBatchPayments_WSD_PortType_insertBatchPayments">
+    <wsdl:part name="parameters" element="tns:insertBatchPayments">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="insertBatchPayments_WSD_PortType_insertBatchPaymentsResponse">
+    <wsdl:part name="parameters" element="tns:insertBatchPaymentsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="insertBatchPayments_WSD_PortType">
+    <wsdl:operation name="insertBatchPayments">
+      <wsdl:input message="tns:insertBatchPayments_WSD_PortType_insertBatchPayments">
+    </wsdl:input>
+      <wsdl:output message="tns:insertBatchPayments_WSD_PortType_insertBatchPaymentsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_insertBatchPayments_WSD_Binder" type="tns:insertBatchPayments_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="insertBatchPayments">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_insertBatchPayments_WSD_Binder_insertBatchPayments" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="insertBatchPayments_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_insertBatchPayments_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_insertBatchPayments_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:insertBatchPayments_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

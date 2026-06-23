@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/searchPayments_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="searchPayments_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/searchPayments_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/searchPayments_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Finance/BatchReceipts/WSD/searchPayments_WSD">
+          
+          <xsd:complexType name="getPayments">
+            <xsd:sequence>
+              <xsd:element name="payerRefId" nillable="true" type="xsd:string"/>
+              <xsd:element name="paymentDate" nillable="true" type="xsd:string"/>
+              <xsd:element name="payerPaymentId" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="maxNoOfRecords" nillable="true" type="xsd:string"/>
+              <xsd:element name="pipelineOption" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="batchTotal" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getPaymentsResponse">
+            <xsd:sequence>
+              <xsd:element name="payments" nillable="true" type="tns:ArrayOfpayerPayments"/>
+              <xsd:element name="isValid" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="validationMessages" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+              <xsd:element name="numberOfPayments" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="payerPayments">
+            <xsd:sequence>
+              <xsd:element name="payer_payment_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer" nillable="true" type="xsd:string"/>
+              <xsd:element name="payer_ref" nillable="true" type="xsd:string"/>
+              <xsd:element name="amount" nillable="true" type="xsd:string"/>
+              <xsd:element name="award_type" nillable="true" type="xsd:string"/>
+              <xsd:element name="method" nillable="true" type="xsd:string"/>
+              <xsd:element name="method_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="type" nillable="true" type="xsd:string"/>
+              <xsd:element name="type_value" nillable="true" type="xsd:string"/>
+              <xsd:element name="payment_date" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfpayerPayments">
+<xsd:sequence>
+			<xsd:element name="ArrayOfpayerPaymentsItem" type="tns:payerPayments" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="getPayments" type="tns:getPayments"/>
+			<xsd:element name="getPaymentsResponse" type="tns:getPaymentsResponse"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="searchPayments_WSD_PortType_getPayments">
+    <wsdl:part name="parameters" element="tns:getPayments">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="searchPayments_WSD_PortType_getPaymentsResponse">
+    <wsdl:part name="parameters" element="tns:getPaymentsResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="searchPayments_WSD_PortType">
+    <wsdl:operation name="getPayments">
+      <wsdl:input message="tns:searchPayments_WSD_PortType_getPayments">
+    </wsdl:input>
+      <wsdl:output message="tns:searchPayments_WSD_PortType_getPaymentsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Finance_BatchReceipts_WSD_searchPayments_WSD_Binder" type="tns:searchPayments_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getPayments">
+      <soap:operation soapAction="STEPS_UI_Finance_BatchReceipts_WSD_searchPayments_WSD_Binder_getPayments" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="searchPayments_WSD">
+    <wsdl:port name="STEPS_UI_Finance_BatchReceipts_WSD_searchPayments_WSD_Port" binding="tns:STEPS_UI_Finance_BatchReceipts_WSD_searchPayments_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Finance.BatchReceipts.WSD:searchPayments_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
